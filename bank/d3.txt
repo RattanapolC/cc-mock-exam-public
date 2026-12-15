@@ -1,0 +1,254 @@
+# D3
+## 3.1 Identity lifecycle management
+Q: What is the correct order of the identity lifecycle?
+* Provisioning, review, deprovisioning
+- Deprovisioning, provisioning, review
+- Review, deprovisioning, provisioning
+- Provisioning, deprovisioning, review
+E: Accounts are created and granted access (provisioning), checked periodically (review or recertification), and removed when no longer needed (deprovisioning).
+
+Q: An employee is terminated today. What should happen to their accounts?
+- Leave them active for 90 days in case they return
+* Disable or remove access promptly as part of the offboarding process
+- Change the password and give it to their manager
+- Delete all audit logs related to the user
+E: Timely deprovisioning prevents a former employee from misusing access. Logs should be kept for accountability.
+
+Q: A user moves from Finance to Marketing but keeps their old Finance permissions while gaining new Marketing ones. This problem is called:
+- Least privilege
+* Privilege creep (access accumulation)
+- Separation of duties
+- Federation
+E: Privilege creep happens when access is added but never removed during role changes. Periodic access reviews catch it.
+
+Q: Who is typically BEST placed to confirm during an access review that a user still needs access to a business application?
+- The user themselves
+* The user's manager or the data/system owner
+- Any IT administrator
+- An external customer
+E: Managers and data owners understand the business need and should attest to (recertify) access. IT carries out the changes.
+
+Q: Defining job functions such as 'Accounts Payable Clerk' and the permissions each needs is called:
+* Role definition (role engineering)
+- Deprovisioning
+- Credential stuffing
+- Tokenization
+E: Clear role definitions are the foundation for role-based access and consistent provisioning.
+
+Q: Which tool category automates joiner-mover-leaver workflows and access certifications across many applications?
+- SIEM
+* Identity Governance and Administration (IGA) / IAM platform
+- IDS
+- DLP
+E: IAM and IGA tools automate provisioning, access requests, reviews and deprovisioning, often driven by HR events.
+
+Q: A team creates an AI bot that reads customer tickets using a service account. How should this account be managed?
+- It does not need management because it is not a human
+* Through the same lifecycle as human accounts: an owner, least privilege, periodic review, and removal when retired
+- Give it domain admin so it never fails
+- Share the credentials with the whole team
+E: The 2026 outline stresses that AI bots and service accounts need formal lifecycle management just like users.
+
+Q: Which practice BEST reduces the risk of orphaned service accounts?
+- Using the same password for all service accounts
+* Assigning a named owner to every service account and reviewing them regularly
+- Disabling logging for service accounts
+- Allowing interactive login for service accounts
+E: Ownership and regular review make sure unused service or bot accounts get found and disabled.
+
+Q: Single sign-on (SSO) across organizations using SAML or OpenID Connect is known as:
+- Tokenization
+* Federated identity management
+- Privilege escalation
+- Discretionary access control
+E: Federation lets an identity provider in one domain authenticate users for service providers in another, based on trust.
+
+## 3.2 Logical access controls
+Q: The principle of least privilege means:
+- Users get all access and are trusted not to misuse it
+* Users and systems get only the minimum access needed to perform their tasks
+- Only administrators can log in
+- Access is granted based on seniority
+E: Least privilege limits the damage from mistakes, malware or compromised accounts.
+
+Q: Requiring one person to create a vendor and a different person to approve payments to that vendor is an example of:
+- Least privilege
+* Separation (segregation) of duties
+- Job rotation
+- Need to know
+E: Separation of duties prevents one individual from completing a sensitive process alone, which reduces fraud.
+
+Q: Which control helps detect fraud by requiring employees to take vacations so someone else performs their duties?
+- Least privilege
+* Mandatory vacation
+- Two-person integrity
+- Need to know
+E: Mandatory vacations (and job rotation) can expose ongoing fraud that depends on the person always being present.
+
+Q: Launching a nuclear missile requires two officers to turn keys simultaneously. This illustrates:
+- Single sign-on
+* Two-person rule (dual control)
+- Mandatory vacation
+- Role-based access control
+E: Dual control requires two authorized people to act together for a critical task.
+
+Q: In which access control model does the data owner decide who can access their files, for example by setting file-share permissions?
+* Discretionary Access Control (DAC)
+- Mandatory Access Control (MAC)
+- Role-Based Access Control (RBAC)
+- Rule-based access control
+E: In DAC, owners decide at their discretion. Most desktop operating systems use DAC by default.
+
+Q: A military system assigns security labels (Secret, Top Secret) to data and clearances to users, and the system, not the user, enforces access. Which model is this?
+- DAC
+* MAC
+- RBAC
+- ABAC
+E: Mandatory Access Control relies on labels and clearances enforced by the system. Users cannot change permissions.
+
+Q: Permissions are assigned to job functions such as 'Nurse' or 'Doctor', and users get access by being placed in those groups. Which model is this?
+- DAC
+- MAC
+* RBAC
+- Rule-based
+E: Role-Based Access Control makes administration easier by assigning permissions to roles rather than individuals.
+
+Q: Access is granted only if the user is in HR, on a managed device, during business hours, and located in Thailand. Which model BEST describes this?
+- DAC
+- MAC
+- RBAC
+* Attribute-Based Access Control (ABAC)
+E: ABAC evaluates multiple attributes of the user, resource, action and environment. It is very granular and fits zero trust.
+
+Q: A firewall that allows or denies traffic based on a list of conditions that apply to everyone (e.g., 'deny all Telnet') is an example of:
+- Discretionary access control
+* Rule-based access control
+- Role-based access control
+- Mandatory vacation
+E: Rule-based access control applies global rules to all subjects, regardless of identity.
+
+Q: 'Need to know' is MOST closely related to which principle?
+* Least privilege, limiting access to information required for a specific task
+- Availability
+- Separation of duties
+- Non-repudiation
+E: Even someone with a high clearance should only access the specific data their task requires.
+
+Q: An AI assistant integrated with email only needs to read calendar entries but was granted full mailbox read/write and send rights. What principle is violated?
+- Separation of duties
+* Least privilege
+- Defense in depth
+- Non-repudiation
+E: Automated systems and AI agents should get the minimum permissions they need, just like humans. Excess permissions widen the impact of a compromise or prompt injection.
+
+Q: A user's account logs in from Bangkok, then 20 minutes later from Brazil. An AI-based identity system flags this. This is known as detecting:
+- Credential stuffing
+* Impossible travel
+- Privilege creep
+- Tailgating
+E: Behavioral analytics flag logins that are physically impossible within the time gap, which indicates compromised credentials.
+
+Q: Privileged Access Management (PAM) solutions PRIMARILY help by:
+- Removing the need for passwords entirely
+* Vaulting, controlling, monitoring and time-limiting the use of administrative credentials
+- Encrypting email
+- Scanning for vulnerabilities
+E: PAM tools add just-in-time access, session recording and credential rotation for high-risk privileged accounts.
+
+Q: Which is the BEST practice for administrator accounts?
+- Admins use one account for everything, including email
+* Admins use a separate privileged account only for administrative tasks
+- Admin passwords are shared in a team spreadsheet
+- Admins disable MFA to save time
+E: Separate admin accounts reduce exposure. Reading email or browsing with privileged credentials is risky.
+
+Q: Which physical access control prevents tailgating by allowing only one person through at a time?
+- Badge reader alone
+* Mantrap (access control vestibule) or turnstile
+- CCTV
+- Security policy
+E: A mantrap or turnstile physically enforces one person per authentication. Badge readers alone can be tailgated.
+
+Q: An attacker tries thousands of stolen username/password pairs from another breach against your login page. This is:
+- Brute force of a single account
+* Credential stuffing
+- Pass-the-hash
+- SQL injection
+E: Credential stuffing exploits password reuse. MFA and breached-password checks are strong defenses.
+
+Q: Which BEST describes the difference between authentication and authorization?
+* Authentication verifies who you are; authorization determines what you are allowed to do
+- They are the same thing
+- Authorization happens before authentication
+- Authentication is only for administrators
+E: First you prove identity (authN), then access rights are checked (authZ).
+
+Q: After three failed login attempts an account is locked for 15 minutes. This control PRIMARILY defends against:
+- Phishing
+* Online password guessing / brute force
+- Shoulder surfing
+- Physical theft
+E: Account lockout or throttling slows down guessing attacks. Be careful, because aggressive lockout can be abused for denial of service.
+
+Q: Which biometric error is MORE dangerous from a security standpoint?
+- False Rejection Rate (Type I)
+* False Acceptance Rate (Type II)
+- Crossover Error Rate
+- Enrollment time
+E: False acceptance lets an unauthorized person in. False rejection only inconveniences legitimate users. The CER is where the two rates are equal.
+
+Q: Which of the following are examples of 'something you have'? (Choose TWO)
+* A hardware security key (FIDO2)
+* A smart card
+- A PIN
+- A voiceprint
+E: Physical tokens and smart cards are possession factors. A PIN is knowledge and a voiceprint is inherence (biometric).
+
+Q: Phishing-resistant MFA is BEST provided by:
+- SMS one-time codes
+- Email verification links
+* FIDO2/WebAuthn passkeys or hardware security keys
+- Security questions
+E: FIDO2 binds authentication to the legitimate site's origin, so phished credentials or codes cannot be replayed. SMS codes can be intercepted or socially engineered.
+
+Q: Granting elevated admin rights only for the duration of a specific approved task, then removing them automatically, is called:
+- Privilege creep
+* Just-in-time (JIT) access
+- Mandatory access control
+- Federation
+E: JIT access shrinks the window in which a privileged account can be abused, which reduces standing privilege.
+
+Q: During a quarterly access review, a manager finds a contractor whose contract ended two months ago still has VPN access. What does this indicate?
+* A failure in the deprovisioning process
+- Successful least privilege
+- Correct separation of duties
+- Proper federation
+E: Leaver processes should be tied to HR or contract end dates. Access reviews are the detective control that catches the gap.
+
+Q: Which is the BEST reason to give each AI agent its own unique identity rather than a shared credential?
+- It reduces license costs
+* It enables least privilege per agent, accountability in logs, and targeted revocation
+- It makes the AI faster
+- Shared credentials are more secure
+E: Unique identities support AAA: per-agent permissions, traceable actions and the ability to disable one agent without breaking others.
+
+Q: In Kerberos, which component issues tickets that allow users to access services without re-entering passwords?
+- RADIUS server
+* Key Distribution Center (KDC)
+- Certificate Revocation List
+- LDAP browser
+E: The KDC (Authentication Service plus Ticket Granting Service) issues tickets to enable SSO in Windows domains.
+
+Q: Which protocol is commonly used to provide centralized AAA for network device and VPN/Wi-Fi access?
+* RADIUS
+- SMTP
+- SNMP
+- FTP
+E: RADIUS (and TACACS+ for device administration) centralizes authentication, authorization and accounting.
+
+Q: An organization requires users to re-authenticate when they try to access highly sensitive data, even though they are already logged in. This supports which concept?
+- Single sign-on only
+* Continuous/adaptive (risk-based) authentication, as in zero trust
+- Discretionary access control
+- Account lockout
+E: Step-up or adaptive authentication re-verifies the user based on risk and resource sensitivity.

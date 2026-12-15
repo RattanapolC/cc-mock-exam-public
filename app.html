@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CC Mock Exam — ISC2 Certified in Cybersecurity</title>
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f5; --ink:#14202b; --muted:#5b6b78; --line:#d9e0e6;
+  --accent:#0c6e6a; --accent-ink:#ffffff; --accent-soft:#dff1ef;
+  --ok:#1f7a3f; --ok-soft:#e2f4e8; --bad:#b42318; --bad-soft:#fde8e6; --warn:#a15c00; --warn-soft:#fff1db;
+  --d1:#0c6e6a; --d2:#5b4bb7; --d3:#b4570f; --d4:#1f63b3; --d5:#a8325e;
+  --radius:12px; --shadow:0 1px 2px rgba(16,24,40,.06),0 2px 8px rgba(16,24,40,.05);
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Thai","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f151b; --surface:#17202a; --surface2:#1e2934; --ink:#e6edf3; --muted:#93a4b3; --line:#2a3744;
+    --accent:#3fb8ae; --accent-ink:#06201e; --accent-soft:#16342f;
+    --ok:#5cc98a; --ok-soft:#163223; --bad:#ff8a80; --bad-soft:#3a1d1b; --warn:#f0b35a; --warn-soft:#3a2b14;
+    --d1:#3fb8ae; --d2:#a497f0; --d3:#f0a15a; --d4:#6fa8ef; --d5:#ef7fa8; --shadow:none; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-size:15.5px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 20px 60px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;cursor:pointer}
+.brand .logo{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:13px;font-weight:800}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.nav{display:flex;gap:6px}
+.btn{border:1px solid var(--line);background:var(--surface);padding:9px 14px;border-radius:9px;cursor:pointer;font-weight:600;font-size:14px;transition:background .12s,border-color .12s}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:6px 10px;font-size:13px}
+h1{font-size:26px;margin:6px 0 4px;letter-spacing:-.3px}
+h2{font-size:18px;margin:0 0 10px}
+h3{font-size:15px;margin:0 0 6px}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.mode{display:flex;flex-direction:column;gap:10px}
+.mode .meta{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.pill.acc{background:var(--accent-soft);color:var(--accent)}
+.mode .actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+label.chk{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select,input[type=number]{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 9px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+.bar{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;position:relative}
+.bar > i{display:block;height:100%;border-radius:99px}
+.bar .pass{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.5;left:70%}
+/* exam */
+.examhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;padding:6px 12px;border-radius:9px;background:var(--surface);border:1px solid var(--line)}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.progress{flex:1;min-width:160px}
+.qcard{padding:24px}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.qtext{font-size:18px;font-weight:600;line-height:1.45;margin:0 0 18px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-size:15.5px;line-height:1.45}
+.opt:hover{border-color:var(--accent)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--surface2);color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);color:var(--accent-ink)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.expl{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--surface2);border-left:4px solid var(--accent)}
+.expl.ok{border-left-color:var(--ok)} .expl.bad{border-left-color:var(--bad)}
+.examfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:10px}
+.navgrid button{height:34px;border-radius:7px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:12.5px;font-weight:600;position:relative}
+.navgrid button.ans{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.navgrid button.cur{outline:2px solid var(--ink);outline-offset:1px}
+.navgrid button.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
+.kbd{font-size:12px;color:var(--muted)}
+.kbd b{border:1px solid var(--line);border-radius:4px;padding:0 5px;background:var(--surface);font-weight:600}
+/* results */
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{width:132px;height:132px;flex:none}
+.verdict{font-size:22px;font-weight:800}
+.verdict.pass{color:var(--ok)} .verdict.fail{color:var(--bad)}
+.rev{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;background:var(--surface)}
+.rev .ans{font-size:14px;margin:4px 0}
+.tag-ok{color:var(--ok);font-weight:700} .tag-bad{color:var(--bad);font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.tabs .btn.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.modal-bg{position:fixed;inset:0;background:rgba(10,15,20,.5);display:grid;place-items:center;z-index:50;padding:20px}
+.modal{max-width:440px;width:100%}
+.notice{padding:10px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:14px}
+.hidden{display:none!important}
+@media (max-width:600px){.brand small{display:none}header.top{padding:10px 12px}.nav .btn{padding:6px 7px;font-size:12.5px}.qcard{padding:16px}.qtext{font-size:16.5px}}
+footer{margin-top:28px;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand" onclick="go('home')"><div class="logo">CC</div><div>CC Mock Exam<small>ISC2 Certified in Cybersecurity · 1 Sept 2026 outline</small></div></div>
+  <div class="nav" id="nav">
+    <button class="btn ghost sm" onclick="go('home')">Home</button>
+    <button class="btn ghost sm" onclick="go('stats')">Progress</button>
+    <button class="btn ghost sm" onclick="go('bank')">Question bank</button>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<div id="modal"></div>
+
+<script>
+"use strict";
+const BUILTIN = /*__BANK__*/[];
+const HAS_PRACTICE = BUILTIN.some(q=>q.s);
+let HAS_MULTI = HAS_PRACTICE;
+const DOMAINS = {
+  1:{name:"Security Principles", w:24, short:"D1 Principles", vid:"YQ7T_U25J2A"},
+  2:{name:"Security Governance", w:17.3, short:"D2 Governance", vid:"Ix5owkIyheU"},
+  3:{name:"Identity and Access Management (IAM) Concepts", w:20, short:"D3 IAM", vid:"k4mO_1Kzz2s"},
+  4:{name:"Networking and Cloud Security Concepts", w:21.3, short:"D4 Network & Cloud", vid:"WlajvjD5gzw"},
+  5:{name:"Security Operations and Incident Response", w:17.3, short:"D5 SecOps & IR", vid:"nxCJzEkHeYA"}
+};
+const EXAM_SPLIT = {1:24,2:17,3:20,4:22,5:17}; // 100 items, rounded from official weights
+const PASS = 0.70;
+const LS = "ccmock.v1";
+
+/* ---------- storage ---------- */
+function load(){ try{ return JSON.parse(localStorage.getItem(LS)) || {}; }catch(e){ return {}; } }
+let DB = Object.assign({history:[], qstats:{}, custom:[], session:null, pool:"all"}, load());
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(DB)); }catch(e){} }
+
+let BANK = [];
+function rebuildBank(){ BANK = BUILTIN.concat((DB.custom||[]).map(q=>Object.assign({custom:true},q))); HAS_MULTI = HAS_PRACTICE || BANK.some(q=>q.custom); }
+rebuildBank();
+const byId = id => BANK.find(q=>q.id===id);
+const SRC = q => q.custom? "mine" : (q.s? "practice" : "original");
+const POOLS = {all:"All questions", original:"Original bank only", practice:"Imported practice set only", mine:"My imported questions only"};
+const POOL = () => DB.pool==="all"? BANK : BANK.filter(q=>SRC(q)===DB.pool);
+function setPool(v){ DB.pool=v; save(); render(); }
+
+/* ---------- utils ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+const fmt = s => { s=Math.max(0,Math.round(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h? h+":"+String(m).padStart(2,"0") : m)+":"+String(x).padStart(2,"0"); };
+const pct = (c,t) => t? Math.round(100*c/t) : 0;
+const dcol = d => `var(--d${d})`;
+const isMulti = q => q.a.length>1;
+const sameSet = (a,b) => a.length===b.length && a.every(x=>b.includes(x));
+const $ = s => document.querySelector(s);
+
+/* ---------- session building ---------- */
+function pick(domain, n, prefer){
+  const pool = POOL().filter(q=>q.d===domain);
+  // prefer unseen / least-seen questions so repeated mocks rotate through the bank
+  const st = DB.qstats;
+  const scored = shuffle(pool).sort((a,b)=>((st[a.id]?.n||0)-(st[b.id]?.n||0)));
+  return (prefer? scored : shuffle(pool)).slice(0, n);
+}
+function weighted(total){
+  const split = {}; let sum=0;
+  for(const d in DOMAINS){ split[d]=Math.round(total*DOMAINS[d].w/100); sum+=split[d]; }
+  split[1]+= total-sum; return split;
+}
+function newSession(opts){
+  let qs = [];
+  if(opts.kind==="exam"){ for(const d in EXAM_SPLIT) qs = qs.concat(pick(+d, EXAM_SPLIT[d], true)); }
+  else if(opts.kind==="quick"){ const sp=weighted(opts.n); for(const d in sp) qs=qs.concat(pick(+d, sp[d], true)); }
+  else if(opts.kind==="drill"){ const doms=opts.domains; let pool=POOL().filter(q=>doms.includes(q.d)); qs = shuffle(pool).slice(0,opts.n); }
+  else if(opts.kind==="weak"){ qs = shuffle(weakList()).slice(0, opts.n); }
+  qs = shuffle(qs);
+  const order = {}; qs.forEach(q=>order[q.id]=shuffle([0,1,2,3]));
+  const s = { kind:opts.kind, title:opts.title, ids:qs.map(q=>q.id), order, answers:{}, flags:{}, checked:{},
+    idx:0, startedAt:Date.now(), duration:opts.duration||null, endAt: opts.duration? Date.now()+opts.duration*1000 : null,
+    noBack:!!opts.noBack, study:!!opts.study, done:false };
+  DB.session = s; save(); go("exam");
+}
+function weakList(){
+  return POOL().filter(q=>{ const s=DB.qstats[q.id]; return s && (s.last===0 || (s.n>=2 && s.c/s.n<0.6)); });
+}
+
+/* ---------- routing ---------- */
+let view="home", timerH=null, reviewFilter="wrong";
+function go(v){ view=v; clearInterval(timerH); window.scrollTo(0,0); render(); }
+function render(){
+  $("#nav").classList.toggle("hidden", view==="exam" && DB.session && !DB.session.done && !DB.session.study);
+  ({home:renderHome, exam:renderExam, results:renderResults, stats:renderStats, bank:renderBank}[view]||renderHome)();
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  const s = DB.session; const resume = s && !s.done;
+  const P = POOL(), total = P.length, weak = weakList().length;
+  const cnt = d => P.filter(q=>q.d===+d).length;
+  const short = Object.keys(EXAM_SPLIT).filter(d=>cnt(d)<EXAM_SPLIT[d]);
+  const last = DB.history[DB.history.length-1];
+  $("#app").innerHTML = `
+  <h1>Mock exam platform</h1>
+  <p class="muted" style="margin-top:0">Practice questions mapped to the ISC2 CC exam outline that took effect on 1 September 2026, covering the topics taught in two free YouTube CC courses${HAS_PRACTICE? ", plus an imported community practice set with its answers checked":""}. Everything runs in your browser, and your progress is saved on this device only.</p>
+  ${resume? `<div class="card" style="margin:14px 0;border-color:var(--accent)"><div class="row" style="justify-content:space-between">
+     <div><h3 style="margin:0">Unfinished: ${esc(s.title)}</h3><span class="muted">${Object.keys(s.answers).length} of ${s.ids.length} answered${s.endAt? " · "+fmt((s.endAt-Date.now())/1000)+" left":""}</span></div>
+     <div class="row"><button class="btn" onclick="abandon()">Discard</button><button class="btn primary" onclick="go('exam')">Resume</button></div></div></div>`:""}
+  <div class="card row ${HAS_MULTI?"":"hidden"}" style="margin-top:14px;justify-content:space-between">
+    <div><b>Question pool</b> <span class="muted" style="font-size:14px">· ${total} questions in use, applied to every mode</span></div>
+    <select onchange="setPool(this.value)">${Object.entries(POOLS).filter(([k])=>k==="all"||BANK.some(q=>SRC(q)===k)).map(([k,v])=>`<option value="${k}" ${DB.pool===k?"selected":""}>${v} (${k==="all"?BANK.length:BANK.filter(q=>SRC(q)===k).length})</option>`).join("")}</select>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card mode">
+      <h2>Full mock exam</h2>
+      <div class="meta"><span class="pill acc">100 questions</span><span class="pill">120 minutes</span><span class="pill">Pass 700 / 1000</span><span class="pill">Weighted by domain</span></div>
+      <p class="muted" style="margin:0">Mirrors the real exam length, time limit and domain weights. Results appear only at the end.</p>
+      ${short.length? `<p class="notice" style="margin:0">This pool has too few questions in ${short.map(d=>"D"+d).join(", ")}, so the mock will be shorter than 100.</p>`:""}
+      <label class="chk"><input type="checkbox" id="cat"> CAT-style: must answer each item, no going back (like the real exam)</label>
+      <div class="actions"><button class="btn primary" onclick="startExam()">Start exam</button></div>
+    </div>
+    <div class="card mode">
+      <h2>Quick quiz</h2>
+      <div class="meta"><span class="pill acc">Weighted mix</span><span class="pill">Timed (72 sec per item)</span></div>
+      <p class="muted" style="margin:0">A shorter timed set for a daily check-in. Same domain balance as the exam.</p>
+      <div class="actions"><select id="qn"><option>25</option><option>50</option><option>75</option></select> questions
+        <button class="btn primary" onclick="startQuick()">Start quiz</button></div>
+    </div>
+    <div class="card mode">
+      <h2>Domain drill (study mode)</h2>
+      <div class="meta"><span class="pill acc">Instant feedback</span><span class="pill">Untimed</span></div>
+      <p class="muted" style="margin:0">Pick domains and see the explanation after each answer. Use it right after watching each domain video.</p>
+      <div class="row" id="doms">${Object.entries(DOMAINS).map(([d,x])=>`<label class="chk"><input type="checkbox" value="${d}" ${d==1?"checked":""}><span class="dot" style="background:${dcol(d)}"></span>${esc(x.short)} <span class="muted">(${cnt(d)})</span></label>`).join("")}</div>
+      <div class="actions"><select id="dn"><option>10</option><option selected>20</option><option>30</option><option value="999">All</option></select> questions
+        <button class="btn primary" onclick="startDrill()">Start drill</button></div>
+    </div>
+    <div class="card mode">
+      <h2>Weak-spot review</h2>
+      <div class="meta"><span class="pill acc">${weak} question${weak===1?"":"s"} queued</span><span class="pill">Study mode</span></div>
+      <p class="muted" style="margin:0">Questions you got wrong last time, or answer correctly less than 60% of the time. They leave the queue once you get them right.</p>
+      <div class="actions"><button class="btn primary" ${weak?"":"disabled"} onclick="startWeak()">Review ${Math.min(weak,30)||""} weak questions</button></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h2>Exam blueprint (effective 1 Sept 2026)</h2>
+      <table><thead><tr><th>Domain</th><th>Weight</th><th>In a mock</th><th>Bank</th></tr></thead><tbody>
+      ${Object.entries(DOMAINS).map(([d,x])=>`<tr><td><span class="dot" style="background:${dcol(d)}"></span>${d}. ${esc(x.name)}</td><td>${x.w}%</td><td>${EXAM_SPLIT[d]}</td><td>${cnt(d)}</td></tr>`).join("")}
+      </tbody></table>
+      <p class="muted" style="font-size:13px;margin-bottom:0">Real exam: CAT format, 100–125 items, 2 hours, multiple choice plus advanced item types, passing score 700 of 1000. This bank: ${total} questions.</p>
+    </div>
+    <div class="card">
+      <h2>Study path with free video courses</h2>
+      <table><tbody>
+      ${Object.entries(DOMAINS).map(([d,x])=>`<tr><td><span class="dot" style="background:${dcol(d)}"></span>Domain ${d}</td><td><a href="https://www.youtube.com/watch?v=${x.vid}" target="_blank" rel="noopener">2026 course · Domain ${d}</a></td><td><button class="btn sm" onclick="quickDrill(${d})">Drill</button></td></tr>`).join("")}
+      </tbody></table>
+      <p class="muted" style="font-size:13px;margin-bottom:0">Suggested loop: watch a domain video, drill that domain, then take full mocks until you score above 80% twice in a row. For extra practice, use Prabh Nair's <a href="https://www.youtube.com/playlist?list=PL0hT6hgexlYw-k6GxQf_DIAPdc96T2MP-" target="_blank" rel="noopener">CC Exam</a> question walk-throughs (they were recorded for the older outline).</p>
+    </div>
+  </div>
+  ${last? `<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Last attempt: ${esc(last.title)}</h3><span class="muted">${new Date(last.date).toLocaleString()} · ${last.correct}/${last.total} (${pct(last.correct,last.total)}%)</span></div><button class="btn" onclick="go('stats')">See progress</button></div></div>`:""}
+  <footer>Independent practice tool. Not affiliated with or endorsed by ISC2. Questions were written for practice${HAS_PRACTICE? ", and imported questions were reviewed and corrected where their keys were wrong":""}; the scaled score is an estimate (raw % × 1000), because ISC2's CAT scoring is not public.</footer>`;
+}
+function startExam(){ if(!confirmReplace()) return; newSession({kind:"exam", title:"Full mock exam", duration:120*60, noBack:$("#cat").checked}); }
+function startQuick(){ if(!confirmReplace()) return; const n=+$("#qn").value; newSession({kind:"quick", n, title:`Quick quiz (${n})`, duration:Math.round(n*72)}); }
+function startDrill(){ if(!confirmReplace()) return; const doms=[...document.querySelectorAll("#doms input:checked")].map(i=>+i.value); if(!doms.length) return alertBox("Choose at least one domain."); const n=+$("#dn").value;
+  newSession({kind:"drill", domains:doms, n, study:true, title:"Drill: "+doms.map(d=>"D"+d).join(", ")}); }
+function quickDrill(d){ if(!confirmReplace()) return; newSession({kind:"drill", domains:[d], n:20, study:true, title:`Drill: D${d}`}); }
+function startWeak(){ if(!confirmReplace()) return; newSession({kind:"weak", n:30, study:true, title:"Weak-spot review"}); }
+function confirmReplace(){ const s=DB.session; if(s && !s.done && Object.keys(s.answers).length) return confirm("You have an unfinished session. Start a new one and discard it?"); return true; }
+function abandon(){ if(confirm("Discard the unfinished session?")){ DB.session=null; save(); render(); } }
+
+/* ---------- exam ---------- */
+function renderExam(){
+  const s = DB.session; if(!s){ return go("home"); } if(s.done) return go("results");
+  const q = byId(s.ids[s.idx]); if(!q){ s.ids.splice(s.idx,1); save(); return renderExam(); }
+  const ord = s.order[q.id], sel = s.answers[q.id]||[], checked = !!s.checked[q.id], multi=isMulti(q);
+  const answered = Object.keys(s.answers).filter(k=>s.answers[k].length).length;
+  const L = "ABCD";
+  const optHtml = ord.map((oi,pos)=>{
+    let cls = sel.includes(oi)?"sel":"";
+    if(checked){ cls = q.a.includes(oi)? "right" : (sel.includes(oi)?"wrong":""); }
+    return `<button class="opt ${cls}" ${checked?"disabled":""} onclick="choose(${oi})"><span class="k">${L[pos]}</span><span>${esc(q.o[oi])}</span></button>`;
+  }).join("");
+  const ok = checked && sameSet(sel,q.a);
+  const last = s.idx===s.ids.length-1;
+  const canNext = !s.noBack || sel.length===(multi?q.a.length:1);
+  $("#app").innerHTML = `
+  <div class="examhead">
+    <div><h2 style="margin:0">${esc(s.title)}</h2><span class="muted" style="font-size:13.5px">Question ${s.idx+1} of ${s.ids.length} · ${answered} answered${s.noBack?" · CAT-style":""}</span></div>
+    <div class="progress"><div class="bar"><i style="width:${pct(s.idx+1,s.ids.length)}%;background:var(--accent)"></i></div></div>
+    ${s.endAt? `<div class="timer" id="timer">--:--</div>` : `<div class="timer" id="timer" title="Elapsed">--:--</div>`}
+  </div>
+  <div class="card qcard">
+    <div class="qmeta"><span class="pill" style="color:${dcol(q.d)}"><span class="dot" style="background:${dcol(q.d)};margin:0"></span>${s.study||s.done?esc(q.t):"Domain "+q.d}</span>${multi?`<span class="pill acc">Select ${q.a.length}</span>`:""}${(s.study||s.done)&&SRC(q)!=="original"?`<span class="pill">${SRC(q)==="practice"?"Practice set":"My question"}</span>`:""}${s.flags[q.id]?`<span class="pill" style="color:var(--warn)">Flagged</span>`:""}</div>
+    <p class="qtext">${esc(q.q)}</p>
+    <div class="opts">${optHtml}</div>
+    ${checked? `<div class="expl ${ok?"ok":"bad"}"><b class="${ok?"tag-ok":"tag-bad"}">${ok?"Correct.":"Not quite."}</b> ${esc(q.e)}</div>`:""}
+    <div class="examfoot">
+      <div class="row">
+        ${s.noBack? "" : `<button class="btn" ${s.idx===0?"disabled":""} onclick="move(-1)">← Previous</button>`}
+        ${s.noBack||s.study? "" : `<button class="btn" onclick="toggleFlag()">${s.flags[q.id]?"Unflag":"⚑ Flag for review"}</button>`}
+      </div>
+      <div class="row">
+        ${s.study && !checked? `<button class="btn primary" ${sel.length?"":"disabled"} onclick="check()">Check answer</button>`:""}
+        ${s.study && !checked? "" : (last? `<button class="btn primary" ${canNext?"":"disabled"} onclick="submitAsk()">Finish & score</button>` : `<button class="btn ${s.study?"primary":""}" ${canNext?"":"disabled"} onclick="move(1)">Next →</button>`)}
+      </div>
+    </div>
+  </div>
+  ${s.noBack? "" : `<div class="card" style="margin-top:14px">
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">Navigator</h3><button class="btn sm" onclick="submitAsk()">${s.study?"Finish":"Submit exam"}</button></div>
+    <div class="navgrid">${s.ids.map((id,i)=>`<button class="${(s.answers[id]||[]).length?"ans":""} ${s.flags[id]?"flag":""} ${i===s.idx?"cur":""}" onclick="jump(${i})">${i+1}</button>`).join("")}</div>
+    <div class="legend"><span><span class="dot" style="background:var(--accent-soft);border:1px solid var(--accent)"></span>Answered</span><span><span class="dot" style="background:var(--warn);border-radius:50%"></span>Flagged</span></div>
+  </div>`}
+  <p class="kbd" style="margin-top:12px">Keys: <b>A</b>–<b>D</b> or <b>1</b>–<b>4</b> select · <b>Enter</b> ${s.study?"check / next":"next"} · ${s.noBack?"":"<b>←</b> previous · <b>F</b> flag · "}<b>Esc</b> home (progress saved)</p>`;
+  tick(); clearInterval(timerH); timerH=setInterval(tick, 500);
+}
+function tick(){
+  const s=DB.session, el=$("#timer"); if(!s||!el||view!=="exam") return;
+  if(s.endAt){ const left=(s.endAt-Date.now())/1000; el.textContent=fmt(left); el.classList.toggle("low", left<300);
+    if(left<=0){ clearInterval(timerH); finish(true); } }
+  else el.textContent = fmt((Date.now()-s.startedAt)/1000);
+}
+function choose(oi){
+  const s=DB.session, q=byId(s.ids[s.idx]); if(s.checked[q.id]) return;
+  let sel=(s.answers[q.id]||[]).slice();
+  if(isMulti(q)){ sel = sel.includes(oi)? sel.filter(x=>x!==oi) : (sel.length<q.a.length? sel.concat(oi) : sel.slice(1).concat(oi)); }
+  else sel=[oi];
+  s.answers[q.id]=sel; save(); renderExam();
+}
+function check(){ const s=DB.session, q=byId(s.ids[s.idx]); if(!(s.answers[q.id]||[]).length) return; s.checked[q.id]=true; record(q, s.answers[q.id]); save(); renderExam(); }
+function move(d){ const s=DB.session; s.idx=Math.max(0,Math.min(s.ids.length-1,s.idx+d)); save(); renderExam(); window.scrollTo(0,0); }
+function jump(i){ const s=DB.session; s.idx=i; save(); renderExam(); }
+function toggleFlag(){ const s=DB.session, id=s.ids[s.idx]; if(s.flags[id]) delete s.flags[id]; else s.flags[id]=true; save(); renderExam(); }
+function submitAsk(){
+  const s=DB.session, un=s.ids.filter(id=>!(s.answers[id]||[]).length).length, fl=Object.keys(s.flags).length;
+  if(s.study && !un) return finish(false);
+  modal(`<h2>Submit and score?</h2>
+    ${un? `<p class="notice">${un} question${un>1?"s are":" is"} unanswered and will be marked incorrect.</p>`:""}
+    ${fl&&!s.study? `<p class="muted">${fl} question${fl>1?"s are":" is"} flagged for review.</p>`:""}
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" onclick="closeModal()">Keep going</button><button class="btn primary" onclick="closeModal();finish(false)">Submit</button></div>`);
+}
+function record(q, sel){
+  const st = DB.qstats[q.id] || {n:0,c:0}; const ok = sameSet(sel||[], q.a);
+  st.n++; if(ok) st.c++; st.last = ok?1:0; DB.qstats[q.id]=st;
+}
+function finish(timeout){
+  const s=DB.session; if(!s||s.done) return;
+  clearInterval(timerH);
+  const per={}; let correct=0;
+  s.ids.forEach(id=>{ const q=byId(id); if(!q) return; const sel=s.answers[id]||[]; const ok=sameSet(sel,q.a);
+    if(!s.checked[id]) record(q, sel);
+    per[q.d]=per[q.d]||[0,0]; per[q.d][1]++; if(ok){per[q.d][0]++; correct++;} });
+  s.done=true; s.timeout=!!timeout; s.finishedAt=Date.now(); s.correct=correct;
+  DB.history.push({date:s.finishedAt, kind:s.kind, title:s.title, total:s.ids.length, correct, per, secs:Math.round((s.finishedAt-s.startedAt)/1000)});
+  if(DB.history.length>200) DB.history=DB.history.slice(-200);
+  save(); reviewFilter="wrong"; go("results");
+}
+
+/* ---------- results ---------- */
+function ring(p, pass){
+  const r=54, c=2*Math.PI*r, col = pass? "var(--ok)" : "var(--bad)";
+  return `<svg class="ring" viewBox="0 0 132 132"><circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="12"/>
+  <circle cx="66" cy="66" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 66 66)"/>
+  <text x="66" y="64" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)">${Math.round(p*1000)}</text>
+  <text x="66" y="84" text-anchor="middle" font-size="11.5" fill="var(--muted)">of 1000 (est.)</text></svg>`;
+}
+function renderResults(){
+  const s=DB.session; if(!s||!s.done) return go("home");
+  const total=s.ids.length, p=total? s.correct/total : 0, pass=p>=PASS;
+  const per={}; s.ids.forEach(id=>{const q=byId(id); if(!q)return; per[q.d]=per[q.d]||[0,0]; per[q.d][1]++; if(sameSet(s.answers[id]||[],q.a)) per[q.d][0]++;});
+  const weakD = Object.keys(per).filter(d=>per[d][0]/per[d][1]<PASS);
+  const items = s.ids.map((id,i)=>({i,q:byId(id),sel:s.answers[id]||[]})).filter(x=>x.q);
+  const filt = items.filter(x=> reviewFilter==="all" || (reviewFilter==="wrong" && !sameSet(x.sel,x.q.a)) || (reviewFilter==="flag" && s.flags[x.q.id]));
+  const nWrong = items.filter(x=>!sameSet(x.sel,x.q.a)).length, nFlag = Object.keys(s.flags).length;
+  $("#app").innerHTML = `
+  <h1>${esc(s.title)} — results</h1>
+  <p class="muted" style="margin-top:0">${new Date(s.finishedAt).toLocaleString()} · time used ${fmt((s.finishedAt-s.startedAt)/1000)}${s.timeout?" · time expired, auto-submitted":""}</p>
+  <div class="grid g2">
+    <div class="card score">${ring(p,pass)}
+      <div><div class="verdict ${pass?"pass":"fail"}">${pass?"PASS":"NOT YET"}</div>
+      <div style="font-size:15px">${s.correct} of ${total} correct (${pct(s.correct,total)}%)</div>
+      <div class="muted" style="font-size:13px;margin-top:4px">Target: 700 (70%). Aim for 80% or more on mocks before booking the exam.</div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" onclick="go('home')">Home</button>${nWrong?`<button class="btn" onclick="retryWrong()">Retry the ${nWrong} missed</button>`:""}</div></div>
+    </div>
+    <div class="card"><h2>By domain</h2>
+      ${Object.keys(DOMAINS).filter(d=>per[d]).map(d=>{const [c,t]=per[d], x=c/t; return `<div style="margin-bottom:12px">
+        <div class="row" style="justify-content:space-between;font-size:14px"><span><span class="dot" style="background:${dcol(d)}"></span>${esc(DOMAINS[d].short)}</span><b style="color:${x>=PASS?"var(--ok)":"var(--bad)"}">${c}/${t} · ${pct(c,t)}%</b></div>
+        <div class="bar"><i style="width:${x*100}%;background:${dcol(d)}"></i><span class="pass"></span></div></div>`}).join("")}
+      ${weakD.length? `<p style="font-size:13.5px;margin:8px 0 0"><b>Rewatch:</b> ${weakD.map(d=>`<a href="https://www.youtube.com/watch?v=${DOMAINS[d].vid}" target="_blank" rel="noopener">Domain ${d} video</a>`).join(" · ")}</p>`:`<p class="muted" style="font-size:13.5px;margin:8px 0 0">Every domain is at or above 70%.</p>`}
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h2>Review answers</h2>
+    <div class="tabs">
+      <button class="btn sm ${reviewFilter==="wrong"?"on":""}" onclick="setRF('wrong')">Incorrect (${nWrong})</button>
+      ${nFlag?`<button class="btn sm ${reviewFilter==="flag"?"on":""}" onclick="setRF('flag')">Flagged (${nFlag})</button>`:""}
+      <button class="btn sm ${reviewFilter==="all"?"on":""}" onclick="setRF('all')">All (${items.length})</button>
+    </div>
+    ${filt.length? filt.map(({i,q,sel})=>{const ok=sameSet(sel,q.a); return `<div class="rev">
+      <div class="qmeta" style="margin-bottom:6px"><span class="pill">Q${i+1}</span><span class="pill" style="color:${dcol(q.d)}">${esc(q.t)}</span><span class="${ok?"tag-ok":"tag-bad"}" style="font-size:13px">${ok?"✓ Correct":(sel.length?"✗ Incorrect":"✗ Unanswered")}</span></div>
+      <div style="font-weight:600;margin-bottom:6px">${esc(q.q)}</div>
+      ${!ok&&sel.length? `<div class="ans"><span class="tag-bad">Your answer:</span> ${sel.map(o=>esc(q.o[o])).join("; ")}</div>`:""}
+      <div class="ans"><span class="tag-ok">Correct answer:</span> ${q.a.map(o=>esc(q.o[o])).join("; ")}</div>
+      <div class="muted" style="font-size:14px;margin-top:6px">${esc(q.e)}</div></div>`}).join("") : `<p class="muted">Nothing to show here.</p>`}
+  </div>`;
+}
+function setRF(f){ reviewFilter=f; renderResults(); }
+function retryWrong(){
+  const s=DB.session; const ids=s.ids.filter(id=>{const q=byId(id); return q && !sameSet(s.answers[id]||[],q.a);});
+  const order={}; ids.forEach(id=>order[id]=shuffle([0,1,2,3]));
+  DB.session={kind:"weak", title:"Retry missed questions", ids:shuffle(ids), order, answers:{}, flags:{}, checked:{}, idx:0, startedAt:Date.now(), duration:null, endAt:null, noBack:false, study:true, done:false};
+  save(); go("exam");
+}
+
+/* ---------- stats ---------- */
+function renderStats(){
+  const H = DB.history, st = DB.qstats;
+  const agg={}; for(const d in DOMAINS) agg[d]=[0,0];
+  BANK.forEach(q=>{ const x=st[q.id]; if(x){ agg[q.d][0]+=x.c; agg[q.d][1]+=x.n; } });
+  const seen = BANK.filter(q=>st[q.id]).length;
+  const exams = H.filter(h=>h.kind==="exam");
+  const trend = H.slice(-20);
+  const W=640, Hh=200, pad=30;
+  const pts = trend.map((h,i)=>[pad+(trend.length>1? i*(W-2*pad)/(trend.length-1) : (W-2*pad)/2), Hh-pad-(h.correct/h.total)*(Hh-2*pad)]);
+  const svg = trend.length? `<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;height:auto">
+    ${[0,.5,.7,1].map(v=>`<line x1="${pad}" x2="${W-pad}" y1="${Hh-pad-v*(Hh-2*pad)}" y2="${Hh-pad-v*(Hh-2*pad)}" stroke="var(--line)" ${v===.7?'stroke-dasharray="4 4" stroke="var(--muted)"':""}/><text x="4" y="${Hh-pad-v*(Hh-2*pad)+4}" font-size="12" fill="var(--muted)">${v*100}%</text>`).join("")}
+    <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts.map(p=>p.join(",")).join(" ")}"/>
+    ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${trend[i].kind==="exam"?"var(--accent)":"var(--surface)"}" stroke="var(--accent)" stroke-width="2"><title>${esc(trend[i].title)}: ${pct(trend[i].correct,trend[i].total)}%</title></circle>`).join("")}
+  </svg>` : `<p class="muted">No attempts yet.</p>`;
+  $("#app").innerHTML = `
+  <h1>Progress</h1>
+  <div class="grid g3" style="margin:12px 0 14px">
+    <div class="card"><div class="muted" style="font-size:13px">Attempts</div><div style="font-size:26px;font-weight:800">${H.length}</div><div class="muted" style="font-size:13px">${exams.length} full mock${exams.length===1?"":"s"}</div></div>
+    <div class="card"><div class="muted" style="font-size:13px">Best full mock</div><div style="font-size:26px;font-weight:800">${exams.length? Math.max(...exams.map(h=>Math.round(1000*h.correct/h.total))) : "—"}</div><div class="muted" style="font-size:13px">estimated score of 1000</div></div>
+    <div class="card"><div class="muted" style="font-size:13px">Bank coverage</div><div style="font-size:26px;font-weight:800">${pct(seen,BANK.length)}%</div><div class="muted" style="font-size:13px">${seen} of ${BANK.length} questions seen</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h2>Score trend (last 20)</h2>${svg}<p class="muted" style="font-size:12.5px;margin:4px 0 0">Filled dots are full mocks. The dashed line is the 70% pass mark.</p></div>
+    <div class="card"><h2>Accuracy by domain (all time)</h2>
+      ${Object.keys(DOMAINS).map(d=>{const [c,t]=agg[d], x=t?c/t:0; return `<div style="margin-bottom:12px">
+      <div class="row" style="justify-content:space-between;font-size:14px"><span><span class="dot" style="background:${dcol(d)}"></span>${esc(DOMAINS[d].short)}</span><span>${t? `${pct(c,t)}% <span class="muted">(${t} answers)</span>`:"<span class='muted'>no data</span>"}</span></div>
+      <div class="bar"><i style="width:${x*100}%;background:${dcol(d)}"></i><span class="pass"></span></div></div>`}).join("")}
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">History</h2><button class="btn sm danger" onclick="resetAll()">Reset all progress</button></div>
+    ${H.length? `<table style="margin-top:8px"><thead><tr><th>Date</th><th>Mode</th><th>Score</th><th>Time</th></tr></thead><tbody>
+    ${H.slice().reverse().map(h=>`<tr><td>${new Date(h.date).toLocaleString()}</td><td>${esc(h.title)}</td><td><b style="color:${h.correct/h.total>=PASS?"var(--ok)":"var(--bad)"}">${h.correct}/${h.total}</b> (${pct(h.correct,h.total)}%)</td><td>${fmt(h.secs)}</td></tr>`).join("")}
+    </tbody></table>` : `<p class="muted">Your attempts will appear here.</p>`}
+  </div>`;
+}
+function resetAll(){ if(confirm("Erase all history, statistics and any unfinished session? Imported questions are kept.")){ DB.history=[]; DB.qstats={}; DB.session=null; save(); render(); } }
+
+/* ---------- bank ---------- */
+function renderBank(){
+  const subs={}; BANK.forEach(q=>{ const k=q.d+"|"+q.t; subs[k]=(subs[k]||0)+1; });
+  const custom = DB.custom||[];
+  $("#app").innerHTML = `
+  <h1>Question bank</h1>
+  <p class="muted" style="margin-top:0">${BANK.length} questions: ${BANK.filter(q=>SRC(q)==="original").length} original, ${BANK.filter(q=>SRC(q)==="practice").length} from the imported practice set (answers checked and corrected)${custom.length? `, ${custom.length} of your own`:""}. Coverage by exam outline topic:</p>
+  <div class="card"><table><thead><tr><th>Domain</th><th>Topic</th><th>Original</th><th>Practice set</th></tr></thead><tbody>
+    ${Object.keys(subs).sort().map(k=>{const [d,t]=k.split("|"); const inT=BANK.filter(q=>q.d+"|"+q.t===k); return `<tr><td><span class="dot" style="background:${dcol(d)}"></span>D${d}</td><td>${esc(t)}</td><td>${inT.filter(q=>SRC(q)==="original").length||""}</td><td>${inT.filter(q=>SRC(q)==="practice").length||""}</td></tr>`}).join("")}
+  </tbody></table></div>
+  <div class="card" style="margin-top:14px">
+    <h2>Add your own questions</h2>
+    <p class="muted" style="margin-top:0;font-size:14px">Import a JSON file to add questions, for example ones you write while watching the videos. Format: an array of objects with <code>d</code> (domain 1–5), <code>t</code> (topic), <code>q</code> (question), <code>o</code> (4 options), <code>a</code> (array of correct option indexes, starting at 0) and <code>e</code> (explanation).</p>
+    <pre style="background:var(--surface2);padding:10px;border-radius:8px;overflow:auto;font-size:12.5px">[{"d":4,"t":"4.1 Ports","q":"Which port does LDAPS use?","o":["389","636","443","3268"],"a":[1],"e":"LDAP over TLS uses TCP 636."}]</pre>
+    <div class="row"><input type="file" id="imp" accept=".json,application/json"><button class="btn" onclick="exportCustom()" ${custom.length?"":"disabled"}>Export imported</button><button class="btn danger" onclick="clearCustom()" ${custom.length?"":"disabled"}>Remove imported</button></div>
+    <p id="impmsg" class="muted" style="font-size:13.5px"></p>
+  </div>`;
+  $("#imp").onchange = e => { const f=e.target.files[0]; if(!f) return; f.text().then(txt=>{
+    try{ const arr=JSON.parse(txt); if(!Array.isArray(arr)) throw new Error("File must contain a JSON array.");
+      const good=[], bad=[];
+      arr.forEach((q,i)=>{ const ok = q && [1,2,3,4,5].includes(+q.d) && typeof q.q==="string" && Array.isArray(q.o) && q.o.length===4 && Array.isArray(q.a) && q.a.length>=1 && q.a.every(x=>Number.isInteger(x)&&x>=0&&x<4);
+        if(ok) good.push({id:"c"+Date.now().toString(36)+i, d:+q.d, t:q.t||("Domain "+q.d), q:q.q, o:q.o.map(String), a:q.a, e:q.e||""}); else bad.push(i+1); });
+      DB.custom=(DB.custom||[]).concat(good); save(); rebuildBank(); renderBank();
+      $("#impmsg").textContent = `Imported ${good.length} question(s).` + (bad.length? ` Skipped invalid item(s): ${bad.slice(0,10).join(", ")}${bad.length>10?"…":""}`:"");
+    }catch(err){ $("#impmsg").textContent = "Import failed: "+err.message; } }); };
+}
+function exportCustom(){ const b=new Blob([JSON.stringify(DB.custom,null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="cc-custom-questions.json"; a.click(); }
+function clearCustom(){ if(confirm("Remove all imported questions?")){ DB.custom=[]; save(); rebuildBank(); renderBank(); } }
+
+/* ---------- modal + keys ---------- */
+function modal(html){ $("#modal").innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="card modal">${html}</div></div>`; }
+function closeModal(){ $("#modal").innerHTML=""; }
+function alertBox(t){ modal(`<p>${esc(t)}</p><div class="row" style="justify-content:flex-end"><button class="btn primary" onclick="closeModal()">OK</button></div>`); }
+document.addEventListener("keydown", e=>{
+  if(view!=="exam" || $("#modal").innerHTML || e.target.tagName==="INPUT" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const s=DB.session; if(!s||s.done) return; const q=byId(s.ids[s.idx]);
+  const k=e.key.toLowerCase(); const map={a:0,b:1,c:2,d:3,"1":0,"2":1,"3":2,"4":3};
+  if(k in map){ choose(s.order[q.id][map[k]]); e.preventDefault(); }
+  else if(k==="enter"){ e.preventDefault(); const sel=s.answers[q.id]||[]; const last=s.idx===s.ids.length-1;
+    if(s.study && !s.checked[q.id]){ if(sel.length) check(); }
+    else if(s.noBack && sel.length!==q.a.length) return;
+    else if(last) submitAsk(); else move(1); }
+  else if(k==="arrowleft" && !s.noBack) move(-1);
+  else if(k==="arrowright" && !s.noBack) move(1);
+  else if(k==="f" && !s.noBack && !s.study) toggleFlag();
+  else if(k==="escape") go("home");
+});
+render();
+</script>
+</body>
+</html>

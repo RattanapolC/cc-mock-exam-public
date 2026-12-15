@@ -1,0 +1,311 @@
+# D4
+## 4.1 Network security (models, protocols, ports)
+Q: At which OSI layer do routers make forwarding decisions based on IP addresses?
+- Layer 2 – Data Link
+* Layer 3 – Network
+- Layer 4 – Transport
+- Layer 7 – Application
+E: Routers work at Layer 3 using IP addresses. Switches mainly work at Layer 2 using MAC addresses.
+
+Q: TCP and UDP operate at which OSI layer?
+- Network
+* Transport
+- Session
+- Physical
+E: Layer 4 (Transport) provides end-to-end delivery. TCP is connection-oriented and reliable, while UDP is connectionless and fast.
+
+Q: What is the correct order of the TCP three-way handshake?
+- ACK, SYN, SYN-ACK
+* SYN, SYN-ACK, ACK
+- SYN, ACK, FIN
+- SYN-ACK, SYN, ACK
+E: The client sends SYN, the server replies SYN-ACK, and the client sends ACK. A SYN flood abuses this by sending many SYNs and never completing the handshake.
+
+Q: Which protocol is used to resolve an IP address to a MAC address on a local network?
+- DNS
+* ARP
+- DHCP
+- ICMP
+E: ARP maps IP addresses to MAC addresses. ARP spoofing poisons this mapping to enable man-in-the-middle attacks.
+
+Q: Which port does HTTPS use by default?
+- 80
+* 443
+- 22
+- 3389
+E: HTTPS uses TCP 443. HTTP uses 80, SSH uses 22 and RDP uses 3389.
+
+Q: An administrator needs secure remote command-line access to a Linux server. Which protocol and port should be used instead of Telnet (23)?
+* SSH on port 22
+- FTP on port 21
+- SMTP on port 25
+- SNMP on port 161
+E: SSH encrypts the session. Telnet sends everything, including passwords, in cleartext.
+
+Q: Which port is associated with DNS?
+- 25
+* 53
+- 110
+- 445
+E: DNS uses port 53 (UDP for most queries, TCP for zone transfers and large responses).
+
+Q: Which pair lists INSECURE protocols that should be replaced with secure alternatives?
+- SSH and SFTP
+* Telnet and FTP
+- HTTPS and LDAPS
+- IPsec and TLS
+E: Telnet and FTP send credentials in cleartext. Use SSH and SFTP or FTPS instead.
+
+Q: Which port is commonly targeted by ransomware operators because it exposes Windows Remote Desktop to the internet?
+- 22
+- 443
+* 3389
+- 8080
+E: RDP (TCP 3389) exposed to the internet is a frequent initial access vector. Put it behind a VPN or zero-trust gateway with MFA.
+
+Q: SMB file sharing, exploited by WannaCry, uses which port?
+- 21
+- 139 only
+* 445
+- 993
+E: SMB runs over TCP 445. Blocking it at the perimeter is standard practice.
+
+Q: How many bits are in an IPv6 address?
+- 32
+- 64
+* 128
+- 256
+E: IPv4 addresses are 32 bits. IPv6 addresses are 128 bits, which gives a vastly larger address space.
+
+Q: Which IPv4 address range is reserved for PRIVATE use (RFC 1918)?
+- 8.8.8.0/24
+* 192.168.0.0/16
+- 172.32.0.0/16
+- 100.0.0.0/8
+E: The private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) and 192.168.0.0/16. 172.32.x.x is public.
+
+Q: Which technology allows many private internal hosts to share one public IP address when accessing the internet?
+- DNS
+* NAT/PAT
+- VLAN
+- ARP
+E: Network (and port) address translation maps private addresses to a public one. Hiding internal addressing is a side benefit.
+
+Q: A VPN PRIMARILY provides:
+- Faster internet speeds
+* An encrypted tunnel that protects data in transit over untrusted networks
+- Antivirus scanning
+- Physical security for servers
+E: VPNs (IPsec, SSL/TLS) provide confidentiality and integrity for traffic crossing public networks.
+
+Q: Which wireless security protocol is the CURRENT recommended standard?
+- WEP
+- WPA
+- WPA2-TKIP
+* WPA3
+E: WPA3 uses SAE (Simultaneous Authentication of Equals) and stronger protections. WEP and WPA/TKIP are broken.
+
+Q: An attacker sets up a Wi-Fi access point with the same SSID as a coffee shop's network to intercept traffic. This is called:
+- War driving
+* Evil twin
+- Bluejacking
+- MAC flooding
+E: An evil twin impersonates a legitimate access point. Users should use a VPN on public Wi-Fi and verify networks.
+
+Q: Industrial Control Systems (ICS) such as SCADA are often difficult to patch. What is the BEST protective approach?
+- Connect them directly to the internet for vendor support
+* Isolate them in segmented networks with strict access and monitoring
+- Install consumer antivirus
+- Reboot them daily
+E: Segmentation (e.g., the Purdue model zones), strict remote access and monitoring compensate for limited patching in OT and ICS environments.
+
+Q: Which is the MOST common security weakness of consumer IoT devices?
+- Excessive encryption
+* Default credentials and lack of updates
+- Too many security patches
+- Biometric authentication
+E: Default passwords and unpatched firmware made IoT botnets like Mirai possible. Change the defaults, update firmware and segment the devices.
+
+Q: An attacker sends a flood of traffic from thousands of compromised devices to take a website offline. This is:
+- Phishing
+* Distributed Denial of Service (DDoS)
+- SQL injection
+- Privilege escalation
+E: A DDoS uses many sources (often a botnet) to exhaust resources. Mitigations include scrubbing services, CDNs and rate limiting.
+
+Q: An attacker secretly sits between a user and a website, intercepting and possibly altering traffic. This attack is:
+- Replay
+* On-path (man-in-the-middle)
+- Smurf
+- Brute force
+E: On-path attacks intercept communications. Encryption with certificate validation (TLS) and mutual authentication defend against them.
+
+Q: Which device inspects traffic and can automatically BLOCK malicious packets inline?
+- IDS
+* IPS
+- Hub
+- Network tap
+E: An IPS sits inline and can drop traffic. An IDS only detects and alerts, usually out-of-band.
+
+Q: A next-generation firewall (NGFW) differs from a traditional packet-filtering firewall mainly because it:
+- Only filters by port number
+* Adds application awareness, user identity and intrusion prevention
+- Works only at Layer 1
+- Does not use rules
+E: NGFWs inspect up to Layer 7, identify applications and users, and often integrate IPS and threat intelligence.
+
+Q: An IDS uses machine learning to build a baseline of normal traffic and alert on deviations. This is:
+- Signature-based detection
+* Anomaly (behavior)-based detection
+- Static analysis
+- Port scanning
+E: Anomaly or ML-based detection can catch unknown (zero-day) attacks but may produce more false positives. Signature-based detection catches known patterns precisely.
+
+Q: Which DNS attack redirects users to a malicious site by inserting false records into a resolver's cache?
+- DNS tunneling
+* DNS cache poisoning
+- Domain hijacking via registrar
+- Typosquatting
+E: Cache poisoning corrupts resolver records. DNSSEC adds signatures that validate DNS responses.
+
+## 4.2 Network security architecture
+Q: Placing public-facing web servers in a separate network zone between the internet and the internal network creates a:
+- VLAN trunk
+* DMZ (screened subnet)
+- Honeynet
+- VPN concentrator
+E: A DMZ isolates internet-facing services so a compromise does not directly expose the internal network.
+
+Q: VLANs PRIMARILY provide:
+- Encryption of all traffic
+* Logical segmentation of a network at Layer 2
+- Wireless authentication
+- Load balancing
+E: VLANs separate broadcast domains logically. Traffic between VLANs should pass through a firewall or ACLs.
+
+Q: Micro-segmentation is BEST described as:
+- Dividing the internet into regions
+* Enforcing fine-grained security policies between individual workloads or applications, even within the same network segment
+- Using smaller cables
+- Splitting passwords into parts
+E: Micro-segmentation limits east-west lateral movement inside data centers and clouds, often at the workload level.
+
+Q: Which statement BEST summarizes zero trust?
+- Trust everything inside the corporate network
+* Never trust, always verify: every access request is authenticated, authorized and continuously evaluated regardless of network location
+- Remove all firewalls
+- Only trust VPN users
+E: Zero trust removes implicit trust based on location. It relies on identity, device posture, least privilege and continuous verification.
+
+Q: Which is a core component of a zero trust architecture?
+- A single flat network
+* A policy decision/enforcement point that evaluates identity, device and context for each request
+- Permanent admin rights for all users
+- Disabling MFA for internal users
+E: In NIST SP 800-207, the policy engine and policy enforcement points make per-request access decisions.
+
+Q: A company isolates its AI model development environment from its production customer database network. What is the PRIMARY benefit?
+- Faster model training
+* Limiting exposure of sensitive production data and containing compromise of the dev environment
+- Lower electricity costs
+- Removing the need for access controls
+E: Segmenting AI development from production data reduces the risk of data leakage and lateral movement.
+
+Q: A network access control (NAC) solution checks that a laptop has current patches and antivirus before allowing it onto the network. This is checking:
+- User identity only
+* Device posture / health
+- Physical location only
+- Data classification
+E: NAC enforces endpoint compliance before granting network access, often using 802.1X.
+
+Q: A decoy system designed to attract attackers and study their behavior is called a:
+- DMZ
+* Honeypot
+- Proxy
+- Bastion host
+E: Honeypots have no production value, so any interaction with one is suspicious and useful for detection.
+
+## 4.3 Cloud security
+Q: Which is NOT one of the NIST essential characteristics of cloud computing?
+- On-demand self-service
+- Broad network access
+- Rapid elasticity
+* Mandatory on-premises hardware
+E: The NIST characteristics are on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service.
+
+Q: A company rents virtual machines and manages the operating systems, applications and data, while the provider manages the physical hardware. This is:
+* IaaS
+- PaaS
+- SaaS
+- FaaS
+E: Infrastructure as a Service puts the customer in charge of everything from the OS upward.
+
+Q: A company uses Microsoft 365 email in the cloud. Which service model is this?
+- IaaS
+- PaaS
+* SaaS
+- On-premises
+E: With Software as a Service the provider runs the whole application. The customer manages users, data and configuration.
+
+Q: Developers deploy code to a managed platform without managing servers or operating systems. This is BEST described as:
+- IaaS
+* PaaS
+- SaaS
+- Colocation
+E: Platform as a Service provides a managed runtime. The customer is responsible for their application and data.
+
+Q: Under the shared responsibility model, which is ALWAYS the customer's responsibility regardless of service model?
+- Physical data center security
+- Hypervisor patching
+* Their data and who has access to it (identities)
+- Power and cooling
+E: Customers always own their data, accounts and access management. Provider duties grow from IaaS to PaaS to SaaS.
+
+Q: In IaaS, who is responsible for patching the guest operating system?
+- The cloud provider
+* The customer
+- The ISP
+- The hardware vendor
+E: In IaaS the customer controls and must patch the OS. In PaaS and SaaS the provider handles it.
+
+Q: A cloud infrastructure used exclusively by several organizations with shared concerns (e.g., government agencies) is a:
+- Public cloud
+- Private cloud
+* Community cloud
+- Hybrid cloud
+E: Community clouds serve a specific group with common requirements. Hybrid clouds combine two or more deployment models.
+
+Q: A company runs sensitive workloads on its own private cloud and bursts to a public cloud during peak demand. This is a:
+- Community cloud
+* Hybrid cloud
+- Multitenant SaaS
+- Edge-only deployment
+E: Hybrid combines private and public (or community) clouds with some level of integration.
+
+Q: What is the MOST common cause of cloud data breaches?
+- Provider hardware failure
+* Customer misconfiguration (e.g., publicly exposed storage buckets)
+- Solar flares
+- Hypervisor escape in every case
+E: Misconfigurations and weak identity controls on the customer's side cause most cloud breaches. Cloud Security Posture Management (CSPM) tools help.
+
+Q: A company hosts an AI chatbot on a cloud PaaS AI service. Who is responsible for controlling what customer data is sent in prompts and who can access the chatbot?
+- The cloud provider only
+* The customer
+- The model's original researchers
+- No one; AI services are self-securing
+E: In shared responsibility, the customer secures their data, configuration and access for AI workloads too.
+
+Q: Multitenancy in public cloud means:
+* Multiple customers share the same underlying physical infrastructure, logically isolated from each other
+- Each customer gets dedicated hardware
+- Customers share passwords
+- Only one tenant may use the cloud per region
+E: Resource pooling across tenants creates efficiency. Logical isolation keeps tenants separate.
+
+Q: Which of the following are SECURE replacements for insecure protocols? (Choose TWO)
+* SFTP to replace FTP
+* HTTPS to replace HTTP
+- Telnet to replace SSH
+- SNMPv1 to replace SNMPv3
+E: SFTP and HTTPS add encryption. Telnet and SNMPv1 are the insecure ones; SNMPv3 is the secure version.

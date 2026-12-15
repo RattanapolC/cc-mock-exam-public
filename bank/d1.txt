@@ -1,0 +1,334 @@
+# D1
+## 1.1 Cybersecurity concepts (CIA)
+Q: An attacker floods a hospital's patient portal with traffic so legitimate patients cannot log in. Which security principle is MOST directly affected?
+- Confidentiality
+- Integrity
+* Availability
+- Non-repudiation
+E: The data was not read or altered; legitimate users simply could not reach the service. Denial of service attacks target availability.
+
+Q: A payroll clerk changes an employee's salary figure in the database without authorization. Which principle has been violated?
+- Confidentiality
+* Integrity
+- Availability
+- Privacy
+E: Integrity means data is accurate, complete and changed only by authorized people and processes. An unauthorized modification breaks integrity.
+
+Q: A laptop holding unencrypted customer records is stolen from a car. What is the PRIMARY concern?
+* Loss of confidentiality
+- Loss of integrity
+- Loss of availability
+- Loss of non-repudiation
+E: The main risk is that unauthorized people can read the records. Encrypting the disk at rest would have protected confidentiality.
+
+Q: Which control BEST provides non-repudiation for an email sent by a manager?
+- Symmetric encryption of the message
+* A digital signature created with the manager's private key
+- A hash of the message stored on the mail server
+- TLS between the mail client and the server
+E: Only the holder of the private key can produce the signature, so the sender cannot credibly deny sending it. A plain hash proves integrity but not who sent it, and symmetric keys are shared, so they cannot prove origin.
+
+Q: In the AAA model, which component records what a user did after logging in?
+- Authentication
+- Authorization
+* Accounting
+- Administration
+E: Accounting (auditing) tracks activity, for example through logs, so actions can be traced back to an identity.
+
+Q: A user types a username and then a password. Entering the username is an example of:
+* Identification
+- Authentication
+- Authorization
+- Accounting
+E: Identification is claiming an identity (the username). Authentication proves that claim (the password).
+
+Q: Which of the following BEST describes privacy as distinct from confidentiality?
+- Privacy applies only to encrypted data
+* Privacy is the right of individuals to control how their personal information is collected, used and shared
+- Privacy is the same as availability for personal data
+- Privacy only applies to government agencies
+E: Confidentiality is about keeping information from unauthorized parties. Privacy is about the individual's rights over their personal data, and it is often backed by law (GDPR, Thailand's PDPA, HIPAA).
+
+Q: A company trains a machine learning fraud model. An attacker secretly inserts mislabeled records into the training data so that the model ignores certain fraud patterns. Which principle is PRIMARILY attacked?
+- Availability
+* Integrity
+- Confidentiality
+- Non-repudiation
+E: Data (model) poisoning corrupts the accuracy and trustworthiness of the training data and the resulting model, which is an integrity attack.
+
+Q: An AI agent automatically approves purchase orders. Auditors need to prove which agent account approved each order. Which concepts MOST directly support this? (Choose TWO)
+* Accounting (logging) of the agent's actions
+* Non-repudiation tied to a unique agent identity
+- Shared service credentials used by all agents
+- Higher availability of the AI service
+E: Traceability needs a unique identity for each agent, plus logs of its actions. Shared credentials destroy accountability.
+
+Q: Which authentication factor type is a fingerprint scan?
+- Something you know
+- Something you have
+* Something you are
+- Somewhere you are
+E: Biometrics such as fingerprints, iris or face are 'something you are'.
+
+Q: A login requires a password and a PIN. How many authentication factor types are in use?
+* One
+- Two
+- Three
+- It depends on the PIN length
+E: Both a password and a PIN are 'something you know'. That is two credentials of the same factor type, so it is not true multi-factor authentication.
+
+Q: Which combination is TRUE multi-factor authentication?
+- Password and security question
+- Fingerprint and retina scan
+* Password and a one-time code from an authenticator app on a phone
+- Two different passwords
+E: Real MFA combines different factor types. Here that is something you know (password) and something you have (the phone that generates the code).
+
+## 1.2 Risk management
+Q: Which statement BEST defines risk?
+- A weakness in a system
+- Any person who could attack the organization
+* The likelihood that a threat will exploit a vulnerability and the resulting impact
+- The cost of a security control
+E: Risk combines likelihood and impact. A vulnerability is a weakness, and a threat is something that could exploit it.
+
+Q: An unpatched web server is publicly reachable. The unpatched software is BEST described as a:
+- Threat
+* Vulnerability
+- Risk
+- Exploit
+E: A vulnerability is a weakness that could be exploited. The attacker who might exploit it is the threat.
+
+Q: A company buys cyber insurance to cover losses from a ransomware attack. Which risk treatment is this?
+- Risk avoidance
+- Risk mitigation
+* Risk transference
+- Risk acceptance
+E: Insurance shifts (transfers or shares) the financial impact to a third party. The risk itself still exists.
+
+Q: Management decides not to launch an online payment feature because the security risk is too high. This is risk:
+* Avoidance
+- Acceptance
+- Transference
+- Mitigation
+E: Stopping or not starting the risky activity removes the risk entirely. That is avoidance.
+
+Q: After evaluating a low-impact risk, management documents that the cost to fix it is greater than the potential loss and decides to take no further action. This is:
+- Risk avoidance
+* Risk acceptance
+- Risk transference
+- Risk ignorance
+E: Risk acceptance is a conscious, documented decision by management. Ignoring a risk without analysis is not acceptance.
+
+Q: Installing a firewall and patching systems to reduce the likelihood of an attack is an example of risk:
+- Acceptance
+- Avoidance
+* Mitigation (reduction)
+- Transference
+E: Applying controls to lower likelihood or impact is mitigation, also called reduction.
+
+Q: Which term describes the amount of risk an organization is willing to accept in pursuit of its objectives?
+* Risk appetite
+- Residual risk
+- Inherent risk
+- Risk register
+E: Risk appetite is the overall level of risk leadership is willing to pursue. Risk tolerance is the acceptable variation around it.
+
+Q: Risk that remains after security controls have been applied is called:
+- Inherent risk
+* Residual risk
+- Total risk
+- Control risk
+E: Residual risk is what is left after treatment. Management must accept it or treat it further.
+
+Q: A risk assessment rates each risk as High, Medium or Low based on expert judgment. This is a:
+- Quantitative risk assessment
+* Qualitative risk assessment
+- Monte Carlo analysis
+- Business impact analysis
+E: Qualitative assessments use descriptive scales. Quantitative assessments assign monetary values, such as Annualized Loss Expectancy (ALE).
+
+Q: What is the correct order of a basic risk management lifecycle?
+- Treat, identify, monitor, assess
+* Identify, assess, treat, monitor
+- Assess, monitor, identify, treat
+- Monitor, treat, assess, identify
+E: You must identify assets and risks first, then assess (analyze and prioritize) them, treat them, and keep monitoring because risks change.
+
+Q: Which document is used to record identified risks, their owners, ratings and treatment status?
+- Acceptable use policy
+* Risk register
+- Business continuity plan
+- Incident report
+E: A risk register is the central tracking list of risks and their treatment.
+
+Q: An organization's total number of entry points an attacker could use, such as open ports, web apps, APIs and user accounts, is called the:
+- Threat vector
+* Attack surface
+- Attack tree
+- Kill chain
+E: The attack surface is the sum of all possible entry points. Reducing it, for example by closing unused ports or removing unused accounts, lowers risk.
+
+Q: Employees start pasting customer data into a public generative AI chatbot. From a risk perspective, what should the organization do FIRST?
+- Block the internet entirely
+* Identify and assess the risk, then apply policy and technical controls
+- Accept the risk because AI improves productivity
+- Transfer the risk by buying insurance
+E: AI tools are handled like any other software risk: identify and assess the risk, then treat it with an acceptable-use policy, approved tools and data loss prevention controls.
+
+## 1.3 Governance
+Q: Which of the following is MANDATORY and states management's high-level intent and direction for security?
+* Policy
+- Guideline
+- Procedure
+- Baseline recommendation
+E: Policies are high-level, mandatory statements approved by management. Standards, procedures and guidelines support them.
+
+Q: A document that says 'All laptops must use AES-256 full-disk encryption' is BEST classified as a:
+- Policy
+* Standard
+- Guideline
+- Procedure
+E: Standards set specific, mandatory technical requirements, such as a particular algorithm or configuration, that support a policy.
+
+Q: Step-by-step instructions telling the helpdesk how to reset a user's password are a:
+- Policy
+- Standard
+- Guideline
+* Procedure
+E: Procedures are detailed, step-by-step instructions for doing a task consistently.
+
+Q: Which governance document is a recommendation that is NOT mandatory?
+- Policy
+- Standard
+* Guideline
+- Procedure
+E: Guidelines are advisory best practices. Policies, standards and procedures are mandatory.
+
+Q: Which of the following is a LAW or REGULATION rather than a voluntary framework?
+- NIST Cybersecurity Framework
+- ISO/IEC 27002
+* GDPR
+- CIS Controls
+E: GDPR is an EU regulation with legal penalties. NIST CSF, ISO 27002 and CIS Controls are frameworks or guidance that organizations adopt voluntarily (unless a contract requires them).
+
+Q: An organization wants an internationally recognized, certifiable standard for an Information Security Management System (ISMS). Which should it choose?
+- NIST SP 800-53
+* ISO/IEC 27001
+- PCI DSS
+- OWASP Top 10
+E: ISO/IEC 27001 defines ISMS requirements, and organizations can be certified against it.
+
+Q: A company that stores, processes or transmits payment card data must comply with:
+- HIPAA
+* PCI DSS
+- SOX
+- FERPA
+E: PCI DSS is the payment card industry standard enforced through contracts with the card brands.
+
+Q: Which group is ULTIMATELY accountable for information security in an organization?
+- The IT helpdesk
+- The security analysts
+* Senior management and the board
+- External auditors
+E: Responsibility can be delegated, but accountability stays with senior leadership.
+
+Q: Before an AI coding assistant is rolled out, security insists it go through the same software approval, data handling and access policies as any other application. This reflects which governance principle?
+* AI tools are governed by the same policies and controls as other software
+- AI tools are exempt from policy because they are new
+- Only legal can approve AI tools
+- AI governance is solely the vendor's responsibility
+E: The 2026 CC outline stresses that AI tools fall under existing policies, standards and controls, and are not handled as a special exception.
+
+## 1.4 Security controls
+Q: A security guard at the building entrance is which type of control?
+- Technical
+- Administrative
+* Physical
+- Logical
+E: Guards, fences, locks and lighting are physical controls.
+
+Q: A mandatory annual security awareness training program is which type of control?
+- Technical
+* Administrative (managerial)
+- Physical
+- Compensating
+E: Policies, training, background checks and procedures are administrative controls.
+
+Q: Access control lists on a firewall are which type of control?
+* Technical (logical)
+- Administrative
+- Physical
+- Directive
+E: Controls built into hardware or software (firewalls, encryption, ACLs, MFA) are technical or logical controls.
+
+Q: A CCTV camera that records activity so investigators can review it after an incident is PRIMARILY which control function?
+- Preventive
+* Detective
+- Corrective
+- Directive
+E: Cameras that record activity help detect and investigate events. Visible cameras can also deter, but their main function is detective.
+
+Q: Restoring data from backup after a ransomware attack is which control function?
+- Preventive
+- Detective
+* Corrective (recovery)
+- Deterrent
+E: Corrective or recovery controls restore systems to normal after an incident.
+
+Q: A legacy system cannot support MFA, so the company isolates it on a separate VLAN and adds extra monitoring. These added measures are:
+- Preventive controls only
+* Compensating controls
+- Directive controls
+- Deterrent controls
+E: Compensating controls are alternatives used when the primary control is not feasible. They provide comparable protection.
+
+Q: A 'No Trespassing — Violators Will Be Prosecuted' sign is BEST described as a:
+* Deterrent control
+- Corrective control
+- Detective control
+- Technical control
+E: Signs discourage would-be violators. They are deterrent, and also physical and directive in nature.
+
+Q: Defense in depth means:
+- Using one very strong control at the perimeter
+* Layering multiple, diverse controls so that if one fails others still protect the asset
+- Hiring more security staff
+- Encrypting all data twice
+E: Defense in depth layers physical, technical and administrative controls so there is no single point of failure.
+
+## 1.5 Professional and ethical conduct
+Q: According to the ISC2 Code of Ethics, which canon comes FIRST?
+* Protect society, the common good, necessary public trust and confidence, and the infrastructure
+- Act honorably, honestly, justly, responsibly, and legally
+- Provide diligent and competent service to principals
+- Advance and protect the profession
+E: The canons are in priority order: society first, then acting honorably, then principals, then the profession.
+
+Q: Your employer asks you to hide a data breach from regulators to avoid a fine. Under the ISC2 Code of Ethics, what should guide your decision?
+- Your duty to your employer (principal) overrides everything
+* Your duty to society and to act legally takes priority over your employer's request
+- You should do whatever keeps the company profitable
+- Ethics do not apply to breach notification
+E: Canons 1 (society) and 2 (honest and legal conduct) rank above canon 3 (service to principals).
+
+Q: A member sees another ISC2 member falsely claiming a certification on social media. What is the appropriate action?
+- Ignore it
+- Publicly shame the person
+* Report it through ISC2's ethics complaint process
+- Hack their account to remove the post
+E: Members are expected to support the integrity of the profession and can file an ethics complaint with ISC2. Some complaints require the reporter to have standing.
+
+Q: Doing what a reasonable person would do to protect assets, such as implementing controls, is called:
+* Due care
+- Due diligence
+- Due process
+- Least privilege
+E: Due care means acting responsibly (doing the right thing). Due diligence is the ongoing research, assessment and verification that controls work, for example before acquiring a vendor.
+
+Q: Before signing with a new cloud vendor, the security team reviews the vendor's SOC 2 report and security questionnaire. This is an example of:
+- Due care
+* Due diligence
+- Risk transference
+- Separation of duties
+E: Due diligence is investigating and verifying before and during a relationship. Due care is the act of implementing appropriate protection.

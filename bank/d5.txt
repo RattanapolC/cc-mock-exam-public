@@ -1,0 +1,376 @@
+# D5
+## 5.1 Data security (handling and encryption)
+Q: What is the FIRST step in a data handling lifecycle for protecting sensitive information?
+* Classify the data based on its sensitivity and value
+- Encrypt everything with the same key
+- Delete old data
+- Buy a DLP product
+E: Classification (e.g., Public, Internal, Confidential, Restricted) determines the handling, labeling and protection requirements.
+
+Q: Who is typically responsible for assigning the classification of a data set?
+- The database administrator
+* The data owner
+- The end user
+- The auditor
+E: Data owners, usually business leaders, classify data and set the protection requirements. Custodians such as IT implement the controls.
+
+Q: A test database shows customer card numbers as '**** **** **** 1234'. This technique is:
+- Hashing
+* Data masking
+- Encryption
+- Degaussing
+E: Masking hides part of the data for display or non-production use while keeping the format.
+
+Q: Which method is MOST appropriate to sanitize a failed hard drive containing confidential data before disposal?
+- Quick format
+- Deleting the files
+* Physical destruction (shredding/disintegration) or degaussing
+- Renaming the files
+E: Formatting and deletion leave recoverable data. Destruction or degaussing (for magnetic media) ensures the data is gone. For SSDs, use crypto-erase or destruction.
+
+Q: Overwriting all sectors of a drive with patterns so it can be reused is called:
+- Degaussing
+* Clearing/wiping (overwriting)
+- Shredding
+- Masking
+E: Overwriting allows reuse of the media. Degaussing and destruction usually make the media unusable.
+
+Q: Which encryption type uses the SAME key to encrypt and decrypt?
+* Symmetric
+- Asymmetric
+- Hashing
+- Digital signature
+E: Symmetric algorithms (e.g., AES) are fast and good for bulk data, but the key must be shared securely.
+
+Q: Which is an asymmetric algorithm?
+- AES
+- 3DES
+* RSA
+- SHA-256
+E: RSA (like ECC) uses a public/private key pair. AES and 3DES are symmetric. SHA-256 is a hash.
+
+Q: Alice wants to send Bob a message that ONLY Bob can read. Which key should Alice use to encrypt it?
+- Alice's private key
+- Alice's public key
+* Bob's public key
+- Bob's private key
+E: Encrypt with the recipient's public key, so only the recipient's private key can decrypt it.
+
+Q: To digitally sign a document, the sender uses:
+* Their own private key
+- Their own public key
+- The recipient's public key
+- A shared symmetric key
+E: The signer's private key creates the signature, and anyone can verify it with the signer's public key.
+
+Q: Which property of a hash function means the original input cannot be derived from the hash?
+- Reversibility
+* One-way (pre-image resistance)
+- Symmetry
+- Elasticity
+E: Hashes are one-way and produce a fixed-length digest. They verify integrity and are used for password storage (with salting).
+
+Q: Why are passwords stored as salted hashes rather than encrypted?
+- Hashes are reversible for admins
+* Salting plus one-way hashing prevents attackers from easily recovering passwords and defeats precomputed rainbow tables
+- Encryption is illegal for passwords
+- Salts make passwords shorter
+E: Salts make each hash unique. Slow algorithms (bcrypt, scrypt, Argon2) make brute-forcing costly.
+
+Q: In a PKI, which entity issues and digitally signs certificates?
+- Registration authority
+* Certificate authority (CA)
+- Key escrow agent
+- Domain registrar
+E: The CA vouches for the binding between an identity and a public key by signing the certificate. An RA verifies identities for the CA.
+
+Q: A certificate's private key was stolen. What should happen to the certificate?
+- Nothing until it expires
+* It should be revoked, and its status published via CRL/OCSP
+- It should be emailed to all users
+- Its expiry date should be extended
+E: Revocation tells relying parties not to trust the certificate. CRLs and OCSP communicate revocation status.
+
+Q: Which standard format is used for digital certificates in TLS?
+* X.509
+- 802.1X
+- ISO 27001
+- SAML
+E: X.509 defines certificate structure: subject, issuer, public key, validity period and signature.
+
+Q: Why are organizations starting to plan for quantum-resistant (post-quantum) cryptography?
+- Quantum computers make symmetric keys longer
+* Large quantum computers could break widely used public-key algorithms like RSA and ECC
+- Hash functions will no longer be needed
+- Quantum computing makes encryption unnecessary
+E: Shor's algorithm threatens RSA and ECC. NIST has standardized post-quantum algorithms (e.g., ML-KEM, ML-DSA) and organizations should inventory crypto now ('harvest now, decrypt later' risk).
+
+Q: Data encrypted on a disk while the system is powered off is protected in which state?
+* Data at rest
+- Data in transit
+- Data in use
+- Data in motion
+E: At-rest encryption (e.g., BitLocker) protects stored data. TLS protects data in transit.
+
+Q: Employees paste source code and customer details into a free public AI chatbot. What is the PRIMARY risk?
+- Increased network latency
+* Data leakage, because the data may be stored or used by an external provider outside the organization's control
+- The AI will delete the code
+- Loss of availability of the code repository
+E: Public AI services can retain or train on submitted data. Controls include an acceptable-use policy, approved enterprise AI tools and DLP.
+
+## 5.2 Security operations
+Q: What is the PRIMARY function of a SIEM?
+- Block malware on endpoints
+* Collect, normalize and correlate logs from many sources to detect and alert on security events
+- Encrypt databases
+- Manage passwords
+E: A SIEM centralizes log analysis and correlation. SOAR tools automate the response actions.
+
+Q: A SOC analyst receives 3,000 alerts a day and starts ignoring them. This problem is called:
+* Alert fatigue
+- Privilege creep
+- Configuration drift
+- Model drift
+E: Alert fatigue causes real incidents to be missed. Tuning, AI-assisted correlation and prioritization reduce noise.
+
+Q: How can AI-assisted correlation in a SIEM help a SOC?
+- It eliminates the need for analysts entirely
+* It groups related alerts and prioritizes likely true incidents, reducing noise
+- It disables logging to save storage
+- It guarantees zero false positives
+E: AI helps triage and correlate, but humans still validate and decide. No tool removes false positives completely.
+
+Q: Why is time synchronization (e.g., NTP) important for logging?
+- It speeds up the network
+* It allows accurate correlation of events across systems and supports investigations
+- It encrypts the logs
+- It reduces storage requirements
+E: Without consistent timestamps, reconstructing an attack timeline across devices is unreliable.
+
+Q: During event triage, an analyst confirms that an alert was triggered by legitimate admin activity. This alert was a:
+- True positive
+* False positive
+- False negative
+- True negative
+E: A false positive is an alert on benign activity. A false negative, a missed real attack, is usually more dangerous.
+
+Q: An attack occurred but no alert was generated. This is a:
+- False positive
+* False negative
+- True positive
+- True negative
+E: False negatives are missed detections. They mean detection coverage needs improving.
+
+Q: Which threat actor is MOST likely to conduct long-term, stealthy espionage with significant resources?
+- Script kiddie
+- Hacktivist
+* Nation-state (APT)
+- Insider who made a mistake
+E: Advanced persistent threats are well-funded and patient, often state-sponsored.
+
+Q: A disgruntled employee deletes critical files before resigning. This is BEST described as a(n):
+- External threat
+* Malicious insider threat
+- Accidental insider
+- Hacktivist
+E: Insiders already have legitimate access. Least privilege, monitoring and prompt deprovisioning reduce the risk.
+
+Q: Which framework provides a knowledge base of real-world adversary tactics and techniques used to map detections?
+- ISO 27001
+* MITRE ATT&CK
+- PCI DSS
+- ITIL
+E: MITRE ATT&CK catalogs adversary tactics, techniques and procedures (TTPs). The Cyber Kill Chain is another threat framework.
+
+Q: Indicators of compromise (IoCs) such as malicious IP addresses and file hashes shared by an ISAC are an example of:
+* Cyber threat intelligence
+- Vulnerability scanning
+- Risk acceptance
+- Data masking
+E: Threat intelligence provides context about threats, from tactical IoCs to strategic trends, so defenses can be tuned.
+
+Q: Malware that encrypts files and demands payment for the key is:
+- Spyware
+* Ransomware
+- Adware
+- Rootkit
+E: Ransomware attacks availability and often also exfiltrates data for double extortion. Offline backups and EDR are key defenses.
+
+Q: Malware that spreads by itself across networks without user interaction is a:
+- Trojan
+* Worm
+- Logic bomb
+- Spyware
+E: Worms self-propagate, for example by exploiting a network service. Trojans disguise themselves as legitimate software and need user action.
+
+Q: A previously unknown vulnerability with no available patch is called a:
+- Known exploited vulnerability
+* Zero-day
+- CVE backlog
+- False positive
+E: Zero-days have no fix yet. Defense in depth and behavioral detection help reduce exposure.
+
+## 5.3 Incident response
+Q: What is the correct order of the NIST incident response lifecycle (SP 800-61)?
+- Detection, Preparation, Recovery, Containment
+* Preparation; Detection & Analysis; Containment, Eradication & Recovery; Post-Incident Activity
+- Containment, Preparation, Detection, Lessons learned
+- Recovery, Detection, Preparation, Eradication
+E: Preparation comes first. Detection and analysis lead to containment, eradication and recovery, followed by lessons learned. (The 2025 revision of SP 800-61 maps IR to CSF 2.0 functions, but the classic phases are still widely tested.)
+
+Q: A workstation is confirmed infected with ransomware. What should the responder do FIRST?
+- Reimage the machine immediately
+* Contain it by isolating the host from the network
+- Pay the ransom
+- Notify the media
+E: Containment stops the spread. Evidence should be preserved before eradication where possible.
+
+Q: Which activity takes place in the post-incident (lessons learned) phase?
+- Isolating infected hosts
+* Reviewing what happened and improving controls and the IR plan
+- Installing the first SIEM
+- Collecting initial alerts
+E: Lessons learned feed improvements back into preparation.
+
+Q: Documenting who handled evidence, when and why, from collection to court, is called:
+- Data masking
+* Chain of custody
+- Due care
+- Non-repudiation
+E: Chain of custody keeps evidence admissible by proving it was not tampered with.
+
+Q: The Incident Response Plan should include a data handling policy MAINLY to:
+* Define how sensitive data and evidence are collected, protected, shared and reported during an incident (including breach notification)
+- Replace the need for backups
+- List all employees' home addresses
+- Remove legal from the process
+E: Incidents involve sensitive data and regulatory obligations, such as breach notification deadlines under GDPR or PDPA.
+
+Q: A discussion-based exercise where the IR team walks through a ransomware scenario in a conference room is a:
+* Tabletop exercise
+- Full interruption test
+- Penetration test
+- Red team operation
+E: Tabletop exercises test roles, communication and decision-making without touching production systems.
+
+Q: Who should typically be part of an incident response team besides security staff?
+- Only external hackers
+* Legal, communications/PR, management, and IT operations
+- Only the CEO
+- No one else; IR is purely technical
+E: Incidents involve legal, regulatory, reputational and operational issues, so a cross-functional team is needed.
+
+## 5.4 Asset protection
+Q: Why is an accurate asset inventory foundational to security?
+- It is required only for accounting
+* You cannot protect, patch or monitor assets you do not know exist
+- It replaces vulnerability scanning
+- It encrypts the assets
+E: Unknown or shadow IT assets are unpatched blind spots. CIS Controls 1 and 2 are asset inventories.
+
+Q: A server's operating system has reached end of life (EOL). What is the MAIN security concern?
+- It will run faster
+* It no longer receives security patches from the vendor
+- It automatically deletes data
+- It becomes more compliant
+E: EOL systems accumulate unpatched vulnerabilities. Plan upgrades or isolate the system with compensating controls.
+
+Q: An AI-enabled device (e.g., a smart camera with an onboard model) is being retired. What should be done?
+- Throw it in the trash
+* Sanitize stored data, credentials and model data, revoke its access, and remove it from inventory
+- Give it to an employee for home use without wiping
+- Keep it powered on indefinitely
+E: End-of-life handling applies to AI tools and devices too: wipe data and keys, deprovision their accounts and update the inventory.
+
+Q: What is the purpose of change management?
+- To prevent all changes
+* To ensure changes are requested, assessed for risk, approved, tested, documented and can be rolled back
+- To let anyone change production at any time
+- To replace patch management
+E: A formal change process reduces outages and security issues caused by uncontrolled changes.
+
+Q: A secure baseline configuration is BEST described as:
+* An approved, documented standard set of security settings that systems are built to and checked against
+- The default vendor configuration
+- A list of all users
+- A backup of the system
+E: Baselines (e.g., CIS Benchmarks) harden systems. Drift from the baseline should be detected and corrected.
+
+Q: Which patch management practice is MOST appropriate?
+- Apply patches directly to production without testing
+* Prioritize by risk, test, deploy through change management, and verify
+- Never patch to avoid downtime
+- Patch only once every five years
+E: Risk-based, tested and verified patching balances security and stability. Critical, actively exploited vulnerabilities go first.
+
+## 5.5 Security testing
+Q: In a security exercise, which team plays the role of the attacker?
+* Red team
+- Blue team
+- Purple team
+- White team
+E: The red team attacks, and the blue team defends.
+
+Q: A purple team exercise is designed to:
+- Replace the blue team permanently
+* Have red and blue teams collaborate to improve detection and response in real time
+- Test only physical security
+- Audit financial records
+E: Purple teaming shares attacker techniques with defenders as they happen, to tune detections.
+
+Q: Analyzing application source code for security flaws WITHOUT running the program is:
+* Static application security testing (SAST)
+- Dynamic application security testing (DAST)
+- Fuzzing
+- Load testing
+E: SAST reviews code at rest. DAST tests the running application from the outside.
+
+Q: Testing a running web application by sending crafted inputs to find vulnerabilities like XSS is:
+- SAST
+* DAST
+- Threat modeling
+- Code signing
+E: DAST examines the application in operation, black-box style.
+
+Q: Identifying potential threats to a system during design (e.g., using STRIDE) is called:
+- Penetration testing
+* Threat modeling
+- Vulnerability scanning
+- Fuzzing
+E: Threat modeling finds design flaws early, when they are cheapest to fix.
+
+Q: What is the KEY difference between a vulnerability scan and a penetration test?
+- They are identical
+* A scan identifies potential weaknesses automatically; a pen test attempts to actively exploit them to show real impact
+- A pen test is always automated
+- A scan requires written authorization but a pen test does not
+E: Pen tests go further by exploiting vulnerabilities. Both require authorization, and pen tests must have written rules of engagement.
+
+Q: Before performing a penetration test, what is the MOST important requirement?
+- A fast internet connection
+* Written authorization and agreed scope/rules of engagement
+- Turning off all logging
+- Notifying attackers
+E: Without written permission, testing can be illegal. The scope defines targets, timing and methods.
+
+Q: A tester follows an employee through a secured door without badging in. This physical penetration test technique is:
+* Tailgating (piggybacking)
+- Phishing
+- Dumpster diving
+- Shoulder surfing
+E: Tailgating tests physical controls and staff awareness. Mantraps and challenge culture reduce it.
+
+Q: An organization deploys an AI-based email filter. How should its effectiveness be validated?
+- Trust the vendor's marketing claims
+* Test it, e.g., with controlled phishing simulations and red team exercises, and measure detection rates
+- Disable other email controls immediately
+- Never test it to avoid false positives
+E: AI-integrated defenses need testing like any other control. Attackers may also try to evade or manipulate them.
+
+Q: Which are valid containment actions for a compromised user account? (Choose TWO)
+* Disable the account or reset its credentials and revoke active sessions/tokens
+* Block the attacker's source IP addresses at the firewall
+- Delete all logs related to the account
+- Publicly announce the incident before investigating
+E: Containment limits the damage. Logs must be kept as evidence, and communications follow the IR plan.

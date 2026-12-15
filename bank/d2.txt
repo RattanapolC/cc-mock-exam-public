@@ -1,0 +1,249 @@
+# D2
+## 2.1 Plan GRC
+Q: What does GRC stand for in cybersecurity?
+- Guidance, Response, Containment
+* Governance, Risk, and Compliance
+- General Risk Controls
+- Gateway, Routing, and Configuration
+E: GRC brings together governance (direction and oversight), risk management and compliance (meeting laws, regulations and contracts) into one coordinated program.
+
+Q: What is the PRIMARY purpose of a GRC program?
+- To replace technical security controls
+* To align security activities with business objectives while managing risk and meeting obligations
+- To reduce the number of employees in IT
+- To guarantee that no breach will ever happen
+E: GRC makes sure security supports the business, risks are managed to an acceptable level, and legal or contractual requirements are met.
+
+Q: Which activity is MOST clearly a compliance function?
+- Writing a firewall rule
+* Checking that controls meet PCI DSS requirements and collecting evidence for auditors
+- Responding to a phishing alert
+- Choosing a new logo for the security team
+E: Compliance means checking that the organization meets external requirements (laws, regulations, standards, contracts) and internal policies, and gathering the evidence to prove it.
+
+Q: A company uses a single platform to track policies, risks, control tests and audit findings. This tool is BEST described as a:
+- SIEM
+* GRC platform
+- EDR agent
+- Vulnerability scanner
+E: GRC tools centralize policies, risk registers, control mappings and audit evidence. A SIEM collects and correlates security logs.
+
+Q: Mapping one set of controls to several requirements at once, such as ISO 27001, NIST CSF and PCI DSS, mainly helps an organization to:
+* Avoid duplicated effort by testing once and reporting to many frameworks
+- Remove the need for audits
+- Avoid having any policies
+- Transfer all risk to auditors
+E: A common control framework lets one control satisfy several requirements, which reduces audit fatigue and cost.
+
+Q: Which NIST Cybersecurity Framework 2.0 function was added to emphasize oversight, strategy and roles?
+- Identify
+- Protect
+* Govern
+- Recover
+E: CSF 2.0 added 'Govern' to the existing Identify, Protect, Detect, Respond and Recover functions.
+
+## 2.2 Redundancy, BC and DR
+Q: What is the PRIMARY goal of a business continuity plan (BCP)?
+- To restore IT systems after a disaster
+* To keep critical business functions operating during and after a disruption
+- To identify vulnerabilities
+- To prosecute attackers
+E: The BCP focuses on the whole business continuing to operate. The DRP is a subset that focuses on restoring IT systems and data.
+
+Q: Which document focuses specifically on restoring IT systems, data and infrastructure after a disaster?
+- Business continuity plan
+* Disaster recovery plan
+- Incident response plan
+- Acceptable use policy
+E: The DRP covers the technical recovery of IT. It usually starts once a disaster is declared and supports the BCP.
+
+Q: Which activity identifies critical business processes and the impact of their disruption over time?
+- Penetration test
+* Business impact analysis (BIA)
+- Vulnerability scan
+- Tabletop exercise
+E: The BIA identifies critical functions and their dependencies, and sets recovery objectives such as RTO and RPO.
+
+Q: Management says the online store must be back up within 4 hours of an outage. This 4-hour value is the:
+* Recovery Time Objective (RTO)
+- Recovery Point Objective (RPO)
+- Maximum Tolerable Downtime (MTD)
+- Mean Time Between Failures (MTBF)
+E: RTO is the target time to restore a system or process after a disruption.
+
+Q: The finance team can tolerate losing at most 15 minutes of transactions. This value defines the:
+- RTO
+* RPO
+- MTD
+- SLA
+E: RPO is the maximum acceptable data loss measured in time. It drives how often backups or replication must happen.
+
+Q: Which backup site is fully equipped with hardware and near-real-time data, so it can take over in minutes to hours?
+* Hot site
+- Warm site
+- Cold site
+- Mobile site
+E: A hot site is the fastest and most expensive option. A warm site has some equipment but needs data restored. A cold site has only space and power.
+
+Q: Which backup site provides only space, power and cooling, and has the LONGEST recovery time?
+- Hot site
+- Warm site
+* Cold site
+- Mirrored site
+E: A cold site is the cheapest but slowest option, because hardware and data must be brought in.
+
+Q: A RAID 1 array writes identical data to two disks so the server keeps running if one disk fails. This is an example of:
+- Encryption
+* Redundancy (fault tolerance)
+- Data masking
+- Load balancing
+E: Redundancy removes single points of failure. RAID 1 mirrors data for disk fault tolerance. It is NOT a substitute for backups, because deletions and ransomware are mirrored too.
+
+Q: Which backup type copies all data changed since the last FULL backup, and does not reset the archive bit?
+- Full
+- Incremental
+* Differential
+- Snapshot
+E: A differential backup grows each day until the next full backup, and restore needs only full + last differential. An incremental backup copies changes since the last backup of any type, so restore needs full + every incremental.
+
+Q: Which backup practice gives the BEST protection against ransomware that also encrypts network shares?
+- Keep backups on a mapped network drive
+* Keep at least one offline or immutable backup copy offsite (e.g., the 3-2-1 rule)
+- Back up only once a year
+- Use RAID 5 instead of backups
+E: The 3-2-1 rule means 3 copies, on 2 types of media, with 1 offsite. Keeping a copy offline or immutable stops ransomware from encrypting it.
+
+Q: A company relies on an AI model for loan decisions. For DR purposes, what should be backed up in addition to the application server?
+- Only the web front-end code
+* Model files, configurations, and training/reference datasets
+- Nothing; AI models can be rebuilt instantly
+- Only user passwords
+E: Restoring an AI service needs the model artifacts, configuration (prompts, parameters) and the data the model depends on.
+
+Q: An AI fraud model's accuracy slowly degrades because customer behavior has changed since training. This 'model drift' is relevant to continuity because:
+* The service may keep running but produce unreliable results, which disrupts the business function
+- It only affects network bandwidth
+- It is a physical security issue
+- It means the model's encryption has failed
+E: Model drift is a continuity risk. The business process 'works' but delivers wrong outcomes, so it needs monitoring and retraining or rollback plans.
+
+Q: What is the MOST important reason to test BC/DR plans regularly?
+- To satisfy the marketing team
+* To verify the plans actually work and staff know their roles
+- To increase the backup storage budget
+- To replace the BIA
+E: An untested plan is just an assumption. Tests (checklist, walkthrough or tabletop, simulation, parallel, full interruption) uncover gaps.
+
+Q: Which BC/DR test is MOST disruptive and carries the highest risk?
+- Checklist review
+- Tabletop exercise
+- Parallel test
+* Full interruption test
+E: A full interruption test actually shuts down the primary site and fails over. It is realistic but risky.
+
+## 2.3 Security awareness
+Q: An email that appears to come from the CEO urgently asks the finance manager to wire funds to a new supplier. This is MOST likely:
+- Vishing
+* Business email compromise / whaling-style spear phishing
+- Smishing
+- Tailgating
+E: Targeted impersonation of executives to trigger payments is business email compromise (BEC). Targeting senior executives is called whaling.
+
+Q: A phishing attempt delivered by SMS text message is called:
+- Vishing
+* Smishing
+- Pharming
+- Whaling
+E: SMS phishing is smishing. Voice phishing is vishing.
+
+Q: An attacker calls the helpdesk pretending to be a traveling executive who urgently needs a password reset. Which social engineering principle is being used MOST?
+- Scarcity
+* Authority and urgency
+- Social proof
+- Reciprocity
+E: Impersonating someone senior (authority) and pressuring for speed (urgency) are classic social engineering levers. The fix is identity verification procedures.
+
+Q: Phishing emails generated by AI are now grammatically perfect and personalized. How should awareness training adapt?
+* Teach users to verify requests through a separate trusted channel instead of relying on spelling mistakes as a red flag
+- Stop training because AI attacks cannot be detected
+- Tell users to trust emails that have no spelling errors
+- Only train the IT department
+E: AI-enhanced social engineering (including deepfake voice and video) removes the old tell-tale signs. Training should stress verifying the process (call-backs, out-of-band confirmation).
+
+Q: An employee receives a voice call that sounds exactly like their manager asking for an urgent gift-card purchase. What is the BEST response?
+- Buy the gift cards quickly
+* Hang up and verify the request by calling the manager on a known number
+- Ask the caller to email instead and then comply
+- Forward the call to a colleague
+E: Deepfake voice (vishing) is a real threat. Out-of-band verification using a known contact method defeats it.
+
+Q: Which is the BEST indicator of a positive security culture?
+- Employees never report incidents to avoid blame
+* Employees readily report suspicious emails and mistakes without fear of punishment
+- Only the CISO knows the security policy
+- Passwords are shared within teams for convenience
+E: A healthy culture encourages reporting. Blame-heavy cultures hide incidents and make them worse.
+
+Q: Which password practice is MOST aligned with current guidance (e.g., NIST SP 800-63B)?
+- Force complex passwords changed every 30 days
+* Use long passphrases, screen them against breached-password lists, and enable MFA
+- Write passwords on sticky notes under the keyboard
+- Reuse one strong password everywhere
+E: Modern guidance favors length, blocklists of compromised passwords and MFA over frequent forced rotation, which leads to weak, predictable passwords.
+
+Q: Someone leaves infected USB drives labeled 'Salary 2026' in the company parking lot. This attack is called:
+- Tailgating
+* Baiting
+- Shoulder surfing
+- Dumpster diving
+E: Baiting uses a tempting item to lure victims into an unsafe action, such as plugging in an unknown USB drive.
+
+Q: What is the PRIMARY purpose of a phishing simulation program?
+- To punish employees who click
+* To measure and improve users' ability to recognize and report phishing
+- To test the email server's throughput
+- To replace email filtering
+E: Simulations measure susceptibility, reinforce training and track improvement in click and report rates over time.
+
+## 2.4 Measure effectiveness
+Q: Which metric is a Key Risk Indicator (KRI) rather than a simple activity count?
+- Number of firewall rules
+* Percentage of critical vulnerabilities not patched within the SLA
+- Number of security staff
+- Number of emails received per day
+E: KRIs are forward-looking signals that risk is rising past tolerance. Overdue critical patches directly signal growing exposure.
+
+Q: What is the main difference between a KPI and a KRI?
+* A KPI measures how well a process is performing; a KRI warns that risk exposure is increasing
+- They are identical terms
+- KPIs are only for finance; KRIs are only for IT
+- KRIs measure revenue
+E: KPIs track performance, for example mean time to respond. KRIs track risk exposure, for example the number of accounts with excessive privileges.
+
+Q: The board wants a one-page, high-level view of security posture with red/amber/green status. What is MOST appropriate?
+- Raw firewall logs
+* An executive dashboard or scorecard
+- Packet captures
+- The full vulnerability scan export
+E: Dashboards and scorecards summarize metrics for decision-makers. Technical detail belongs in operational reports.
+
+Q: Which is a good example of an AI-specific KRI?
+- Number of AI vendors on the market
+* Percentage of AI models in production without a recent accuracy/drift review
+- Number of employees who like AI
+- AI tool license cost
+E: AI-specific KRIs track exposure such as unmonitored models, unapproved AI tool usage or data sent to public AI services.
+
+Q: Phishing simulation click rates drop from 18% to 4% over a year while report rates rise. What does this metric MOST likely show?
+- The email filter has failed
+* The awareness program is effective
+- Attackers have stopped phishing
+- Users have stopped reading email
+E: Falling click rates together with rising report rates is a classic measure of awareness effectiveness.
+
+Q: Which characteristic makes a security metric MOST useful to management?
+- It is highly technical
+* It is meaningful, measurable and tied to a business objective or risk
+- It changes definition every month
+- It is reported only once every five years
+E: Good metrics are consistent, measurable and relevant to decisions. Many frameworks summarize this as SMART.
